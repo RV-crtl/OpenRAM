@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: native-verification
+          name: R19-native-qualification
           path: r19-origin
           run-id: 49119809443
           github-token: ${{ github.token }}
