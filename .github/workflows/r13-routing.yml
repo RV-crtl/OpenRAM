@@ -39,7 +39,8 @@ jobs:
           tar -xzf /tmp/router.tgz -C /tmp/router
           bin=$(find /tmp/router -type f -name freerouting-cli | head -1)
           test -n "$bin"
-          "$bin" --version
+          export FREEROUTING__FEATURE_FLAGS__OFFLINE_MODE=true
+          export FREEROUTING__USAGE_AND_DIAGNOSTIC_DATA__BASIC_TELEMETRY=false
           timeout 240 "$bin" -de "$PWD/candidate/input.dsn" -do "$PWD/candidate/output.ses" --feature_flags.offline_mode=true --router.layers.routable=true,false,true,false,true,true,false,true --router.autorouter.max_passes=6 --cli.progress_format=ndjson 2>&1 | tee reports/router.log
           test -s candidate/output.ses
       - name: Import and native checks
