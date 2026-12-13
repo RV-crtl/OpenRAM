@@ -1,0 +1,3 @@
+# R23 — clock, CA and return-path repair
+
+Engineering HOLD. R21 strict native pass: run 49129685777. R22 native run 49130005532: zero opens, ERC and parity, one dangling A4 via. R23 removes that redundant via and adds seven screened ground stitching vias near eight selected clock and address transitions. Worst nearest ground-via distance among these eight points improves from 10.294 to 1.982 mm, a geometric metric, not an inductance or signal-integrity measurement. Added stitches require native plane refill validation. Three routed signal vias added, seven ground vias added, one redundant A4 via removed vs R20; no pad/net/outline change. R23 strict native evidence pending. CA-to-clock skew up to 366.062 ps remains unqualified. Do not fabricate or purchase.
