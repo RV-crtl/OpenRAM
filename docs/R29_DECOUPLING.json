@@ -1,5 +1,5 @@
 {
-  "status": "native verification pending",
+  "status": "Native electrical pass after dangling-track cleanup and contact changes; manufacturing HOLD",
   "target": [
     "C58",
     "C42",
@@ -870,5 +870,12 @@
       ]
     }
   ],
-  "notes": "Conservative geometry routing; existing same-net connection candidates considered. Native refill and parity must pass; decoupling placement/count and actual PDN not qualified."
+  "notes": "Conservative geometry routing; existing same-net connection candidates considered. Native refill and parity must pass; decoupling placement/count and actual PDN not qualified.",
+  "dangling_tracks_removed": [
+    "19afe797-cdc6-40f7-94f3-f4389784b83c",
+    "cec7ca26-5bb3-4941-aaee-17169005c428",
+    "f2bf0031-5a75-4f27-83cb-05e967eaf8f4"
+  ],
+  "native_run": "https://github.com/RV-crtl/OpenRAM/actions/runs/49149585436",
+  "board_sha256": "3b3552f0ea9a92860d050a7f325bc5e2cfa6b037c5d32ddff5073b26612d459b"
 }
