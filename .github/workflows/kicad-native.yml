@@ -1,63 +1,42 @@
 name: KiCad native validation
 on:
   push:
-    paths: ['source/**', 'project/**', 'BOM.csv', 'tools/**', 'release_evidence.json', '.github/workflows/kicad-native.yml']
+    paths: ['project/**', 'BOM.csv', 'tools/**', 'release_evidence.json', '.github/workflows/kicad-native.yml']
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: openram-native-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
-      - name: Hydrate exact CAD sources
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ ! -f project/OpenRAM_D4_R09.kicad_pcb ]; then
-            echo '7230fa75399fca870bd0c4428363445ca75c7e8d1080432d6aa501eaf97b4ff4  source/OpenRAM_D4_R12.zip' | sha256sum -c -
-            python - <<'PY'
-          import pathlib, zipfile
-          with zipfile.ZipFile("source/OpenRAM_D4_R12.zip") as z:
-              assert z.testzip() is None
-              for member in z.infolist():
-                  path=pathlib.PurePosixPath(member.filename)
-                  assert not path.is_absolute() and '..' not in path.parts
-                  assert path.parts[0] in {'project','engineering','docs','tools','BOM.csv','run_native.py','release_evidence.json','.gitignore'}
-              z.extractall('.')
-          PY
-            echo '146410b8186622f60a860b560b694296deaf7f996d9080110ed25a62893f3567  project/OpenRAM_D4_R09.kicad_pcb' | sha256sum -c -
-            if [ "${GITHUB_REF}" = refs/heads/main ] && [ "${GITHUB_EVENT_NAME}" != pull_request ]; then
-              git config user.name 'github-actions[bot]'
-              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-              git add project engineering docs tools BOM.csv run_native.py release_evidence.json .gitignore
-              if ! git diff --cached --quiet; then
-                git commit -m 'Materialize verified R12 KiCad source and engineering checks'
-                git push origin HEAD:main
-              fi
-            fi
-          fi
-          test -f project/OpenRAM_D4_R09.kicad_sch
-          test -f BOM.csv
+          persist-credentials: false
       - name: Source and geometry tests
         run: |
-          mkdir -p reports
+          mkdir -p reports native-work
+          test -f project/OpenRAM_D4_R09.kicad_pcb
+          test -f project/OpenRAM_D4_R09.kicad_sch
+          test -f BOM.csv
           python tools/test_gates.py
           python tools/mechanical_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
           python tools/pinmap_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
       - name: Native KiCad verification
+        shell: bash
         run: |
-          mkdir -p native-work reports
+          set -euo pipefail
           cp -a project/. native-work/
-          docker pull kicad/kicad:10.0.8-full
-          cli() { docker run --rm -v "$PWD:/work" -w /work --entrypoint kicad-cli kicad/kicad:10.0.8-full "$@"; }
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          docker pull "$image"
+          # Match runner ownership; the image's default user cannot save to runner-owned mounts.
+          opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -e XDG_CACHE_HOME=/tmp/kicad-cache -v "$PWD:/work" -w /work)
+          docker run "${opts[@]}" --entrypoint sh "$image" -c 'touch reports/.write-test native-work/.write-test && rm reports/.write-test native-work/.write-test'
+          cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
           cli version > reports/version.log
           sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro > reports/source-hashes.txt
           set +e
@@ -65,13 +44,12 @@ jobs:
           cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json native-work/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1; echo $? > reports/drc.exit
           cli sch export netlist --output reports/native.net native-work/OpenRAM_D4_R09.kicad_sch > reports/netlist.log 2>&1; echo $? > reports/netlist.exit
           set -e
+          cat reports/erc.log reports/drc.log reports/netlist.log
           sha256sum native-work/*.kicad_pcb > reports/filled-board-hash.txt
           python tools/native_gate.py project reports
       - name: Manufacturing release gate
         if: always()
-        run: |
-          test -f tools/release_gate.py
-          python tools/release_gate.py
+        run: python tools/release_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,4 +57,4 @@ jobs:
           path: |
             reports/
             native-work/*.kicad_pcb
-          if-no-files-found: warn
+          if-no-files-found: error
