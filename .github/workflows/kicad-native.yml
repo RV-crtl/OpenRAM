@@ -27,6 +27,8 @@ jobs:
           sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro
           python tools/test_gates.py
           python tools/test_platform.py
+          python tools/test_spd_candidate.py
+          python tools/standards_preflight.py project/OpenRAM_D4_R09.kicad_pcb | tee reports/standards-preflight.json
           python tools/mechanical_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
           python tools/pinmap_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
       - name: Native KiCad verification
