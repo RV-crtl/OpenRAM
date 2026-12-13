@@ -28,7 +28,7 @@ def audit(path):
     for i in range(64):
         edge='DQ'+str(i); u='U'+str(1+i//8)
         rr=[r for r in footprints if re.fullmatch(r'R\d+',r) and footprints[r]['value']=='15R' and edge in nets(r)]
-        if len(rr)!=1 or nets(rr[0])!=sorted([edge,edge+'_IC']) or not any(p['net']==edge+'_IC' for p in footprints[u]['pads'].values()):
+        if len(rr)!=1 or nets(rr[0])!=sorted([edge,edge+'_IC']) or footprints[u]['pads'][['C2','B7','D3','D7','D2','D8','E3','E7'][i%8]]['net']!=edge+'_IC':
             map_errors.append(edge)
     zq_errors=[]
     for i in range(8):
