@@ -45551,14 +45551,7 @@
 		(net "/DQS1_P_IC")
 		(uuid "6e49a099-3e15-4cf7-b073-8e92d2ba500c")
 	)
-	(segment
-		(start 42.569 45.131)
-		(end 42.569 47.3683)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/DQS1_P_IC")
-		(uuid "bf7487e1-6cd0-4a3d-9dcf-02c0ba8cf73f")
-	)
+
 	(segment
 		(start 52.9 49.5)
 		(end 52.9 49.9567)
@@ -65145,14 +65138,7 @@
 		(net "/DQS3_N")
 		(uuid "a5a796a2-e69b-4d5d-838e-cfa78c5bceff")
 	)
-	(segment
-		(start 58.0015 53.9745)
-		(end 61.0648 53.9745)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/DQS3_N")
-		(uuid "c01207fa-4b6e-4272-9cd2-044baaa105a8")
-	)
+
 	(segment
 		(start 61.9519 53.0874)
 		(end 61.9519 52.8278)
@@ -72761,14 +72747,7 @@
 		(net "/DQS4_N")
 		(uuid "16450417-a79a-4ea0-9616-abd42e33e991")
 	)
-	(segment
-		(start 112.7452 52.6657)
-		(end 110.7072 50.6277)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/DQS4_N")
-		(uuid "2e318b68-490d-4c18-9707-be6f2c36edcf")
-	)
+
 	(segment
 		(start 108.9036 49.9567)
 		(end 108.5778 49.9567)
@@ -73123,14 +73102,7 @@
 		(net "/DQS5_N")
 		(uuid "2aeb3400-ee46-476f-9895-2f0f3777bd2c")
 	)
-	(segment
-		(start 121.6746 50.4728)
-		(end 121.6746 52.4213)
-		(width 0.12)
-		(layer "In2.Cu")
-		(net "/DQS5_N")
-		(uuid "b00e34ea-ad30-4559-9197-ac33dbeb9a60")
-	)
+
 	(segment
 		(start 122.3 49.9942)
 		(end 122.3 49.5)
@@ -73491,14 +73463,7 @@
 		(net "/DQS6_N")
 		(uuid "d61fe43e-d9b2-4369-b9ec-b66b444e44b5")
 	)
-	(segment
-		(start 131.3 53.32)
-		(end 131.3 51.0085)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/DQS6_N")
-		(uuid "1266c077-a598-4636-afad-57ae55c1a2dd")
-	)
+
 	(segment
 		(start 131.3 51.0085)
 		(end 132.2072 50.1013)
@@ -75223,14 +75188,7 @@
 		(uuid "a35f7541-85ad-4800-8981-8fe5a9f38c34")
 	)
 
-	(segment
-		(start 133.1 45.723)
-		(end 133.1 48.5)
-		(width 0.12)
-		(layer "F.Cu")
-		(net "/DQS6_N_IC")
-		(uuid "231647ea-5bbc-44a0-8777-9bc7512fb2d8")
-	)
+
 	(segment
 		(start 133.6615 45.1615)
 		(end 133.1 45.723)
@@ -76309,14 +76267,7 @@
 		(net "/DQS5_N_IC")
 		(uuid "5a0cd349-488c-4644-8fbc-9fb3e5303911")
 	)
-	(segment
-		(start 121 45.5)
-		(end 121 47.8034)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/DQS5_N_IC")
-		(uuid "9a8268e9-aef3-4536-8cd1-013ade949ddc")
-	)
+
 	(segment
 		(start 123.4 48.0067)
 		(end 123.4 48.5)
@@ -77089,14 +77040,7 @@
 		(net "/DQS3_N_IC")
 		(uuid "91300000-0013-4000-8000-000000000307")
 	)
-	(segment
-		(start 68.2552 46.2448)
-		(end 68.2552 48.0151)
-		(width 0.12)
-		(layer "In2.Cu")
-		(net "/DQS3_N_IC")
-		(uuid "774f4d66-84a4-4da2-8c4b-ee1efaffcf3b")
-	)
+
 	(segment
 		(start 69 45.5)
 		(end 68.2552 46.2448)
@@ -78829,14 +78773,7 @@
 		(net "/DQS7_N_IC")
 		(uuid "91300000-0013-4000-8000-000000001037")
 	)
-	(segment
-		(start 147 45.5)
-		(end 147 47.0978)
-		(width 0.12)
-		(layer "In2.Cu")
-		(net "/DQS7_N_IC")
-		(uuid "030851e6-9c76-4593-bdc5-61ac60364807")
-	)
+
 	(segment
 		(start 147 47.0978)
 		(end 146.1 47.9978)
@@ -79453,14 +79390,7 @@
 		(net "/DQS2_P_IC")
 		(uuid "6b8c342a-6ae7-4511-858c-f6d9c03deacc")
 	)
-	(segment
-		(start 56 44.7)
-		(end 53.5249 47.1751)
-		(width 0.12)
-		(layer "In2.Cu")
-		(net "/DQS2_P_IC")
-		(uuid "f6236792-129f-4ff0-a9ae-74b7b701e254")
-	)
+
 	(segment
 		(start 147.4 44.3)
 		(end 147.8 44.7)
@@ -80759,4 +80689,55 @@
 	(via (at 48.975 51.925) (size 0.4) (drill 0.2) (layers "F.Cu" "B.Cu") (net "/GND") (uuid "95f66469-ed1c-4c39-abfc-ddf7b699f024"))
 
 	(segment (start 44.175 53.35) (end 44.0 52.95) (width 0.12) (layer "F.Cu") (net "/GND") (uuid "ae6f0100-0016-4000-8000-000000000001"))
+
+	(segment (start 42.569 45.131) (end 42.569 45.35605) (width 0.12) (layer "In5.Cu") (net "/DQS1_P_IC") (uuid "18d05000-0018-4000-8000-000000000000"))
+	(segment (start 42.569 45.35605) (end 41.9254 45.99965) (width 0.12) (layer "In5.Cu") (net "/DQS1_P_IC") (uuid "18d05000-0018-4000-8000-000000000001"))
+	(segment (start 41.9254 45.99965) (end 41.9254 46.49965) (width 0.12) (layer "In5.Cu") (net "/DQS1_P_IC") (uuid "18d05000-0018-4000-8000-000000000002"))
+	(segment (start 41.9254 46.49965) (end 42.569 47.14325) (width 0.12) (layer "In5.Cu") (net "/DQS1_P_IC") (uuid "18d05000-0018-4000-8000-000000000003"))
+	(segment (start 42.569 47.14325) (end 42.569 47.3683) (width 0.12) (layer "In5.Cu") (net "/DQS1_P_IC") (uuid "18d05000-0018-4000-8000-000000000004"))
+	(segment (start 56 44.7) (end 55.3485 45.3515) (width 0.12) (layer "In2.Cu") (net "/DQS2_P_IC") (uuid "18d05000-0018-4000-8000-000000000010"))
+	(segment (start 55.3485 45.3515) (end 54.529953 45.3515) (width 0.12) (layer "In2.Cu") (net "/DQS2_P_IC") (uuid "18d05000-0018-4000-8000-000000000011"))
+	(segment (start 54.529953 45.3515) (end 54.1764 45.705053) (width 0.12) (layer "In2.Cu") (net "/DQS2_P_IC") (uuid "18d05000-0018-4000-8000-000000000012"))
+	(segment (start 54.1764 45.705053) (end 54.1764 46.5236) (width 0.12) (layer "In2.Cu") (net "/DQS2_P_IC") (uuid "18d05000-0018-4000-8000-000000000013"))
+	(segment (start 54.1764 46.5236) (end 53.5249 47.1751) (width 0.12) (layer "In2.Cu") (net "/DQS2_P_IC") (uuid "18d05000-0018-4000-8000-000000000014"))
+	(segment (start 58.0015 53.9745) (end 58.22655 53.9745) (width 0.12) (layer "In5.Cu") (net "/DQS3_N") (uuid "18d05000-0018-4000-8000-000000000020"))
+	(segment (start 58.22655 53.9745) (end 59.28315 55.0311) (width 0.12) (layer "In5.Cu") (net "/DQS3_N") (uuid "18d05000-0018-4000-8000-000000000021"))
+	(segment (start 59.28315 55.0311) (end 59.78315 55.0311) (width 0.12) (layer "In5.Cu") (net "/DQS3_N") (uuid "18d05000-0018-4000-8000-000000000022"))
+	(segment (start 59.78315 55.0311) (end 60.83975 53.9745) (width 0.12) (layer "In5.Cu") (net "/DQS3_N") (uuid "18d05000-0018-4000-8000-000000000023"))
+	(segment (start 60.83975 53.9745) (end 61.0648 53.9745) (width 0.12) (layer "In5.Cu") (net "/DQS3_N") (uuid "18d05000-0018-4000-8000-000000000024"))
+	(segment (start 68.2552 46.2448) (end 68.2552 46.52995) (width 0.12) (layer "In2.Cu") (net "/DQS3_N_IC") (uuid "18d05000-0018-4000-8000-000000000030"))
+	(segment (start 68.2552 46.52995) (end 67.9052 46.87995) (width 0.12) (layer "In2.Cu") (net "/DQS3_N_IC") (uuid "18d05000-0018-4000-8000-000000000031"))
+	(segment (start 67.9052 46.87995) (end 67.9052 47.37995) (width 0.12) (layer "In2.Cu") (net "/DQS3_N_IC") (uuid "18d05000-0018-4000-8000-000000000032"))
+	(segment (start 67.9052 47.37995) (end 68.2552 47.72995) (width 0.12) (layer "In2.Cu") (net "/DQS3_N_IC") (uuid "18d05000-0018-4000-8000-000000000033"))
+	(segment (start 68.2552 47.72995) (end 68.2552 48.0151) (width 0.12) (layer "In2.Cu") (net "/DQS3_N_IC") (uuid "18d05000-0018-4000-8000-000000000034"))
+	(segment (start 112.7452 52.6657) (end 112.504017 52.424517) (width 0.12) (layer "In5.Cu") (net "/DQS4_N") (uuid "18d05000-0018-4000-8000-000000000040"))
+	(segment (start 112.504017 52.424517) (end 111.301936 52.424517) (width 0.12) (layer "In5.Cu") (net "/DQS4_N") (uuid "18d05000-0018-4000-8000-000000000041"))
+	(segment (start 111.301936 52.424517) (end 110.948383 52.070964) (width 0.12) (layer "In5.Cu") (net "/DQS4_N") (uuid "18d05000-0018-4000-8000-000000000042"))
+	(segment (start 110.948383 52.070964) (end 110.948383 50.868883) (width 0.12) (layer "In5.Cu") (net "/DQS4_N") (uuid "18d05000-0018-4000-8000-000000000043"))
+	(segment (start 110.948383 50.868883) (end 110.7072 50.6277) (width 0.12) (layer "In5.Cu") (net "/DQS4_N") (uuid "18d05000-0018-4000-8000-000000000044"))
+	(segment (start 121 45.5) (end 121 45.8517) (width 0.12) (layer "In5.Cu") (net "/DQS5_N_IC") (uuid "18d05000-0018-4000-8000-000000000050"))
+	(segment (start 121 45.8517) (end 120.45 46.4017) (width 0.12) (layer "In5.Cu") (net "/DQS5_N_IC") (uuid "18d05000-0018-4000-8000-000000000051"))
+	(segment (start 120.45 46.4017) (end 120.45 46.9017) (width 0.12) (layer "In5.Cu") (net "/DQS5_N_IC") (uuid "18d05000-0018-4000-8000-000000000052"))
+	(segment (start 120.45 46.9017) (end 121 47.4517) (width 0.12) (layer "In5.Cu") (net "/DQS5_N_IC") (uuid "18d05000-0018-4000-8000-000000000053"))
+	(segment (start 121 47.4517) (end 121 47.8034) (width 0.12) (layer "In5.Cu") (net "/DQS5_N_IC") (uuid "18d05000-0018-4000-8000-000000000054"))
+	(segment (start 121.6746 50.4728) (end 121.6746 50.74705) (width 0.12) (layer "In2.Cu") (net "/DQS5_N") (uuid "18d05000-0018-4000-8000-000000000060"))
+	(segment (start 121.6746 50.74705) (end 121.2246 51.19705) (width 0.12) (layer "In2.Cu") (net "/DQS5_N") (uuid "18d05000-0018-4000-8000-000000000061"))
+	(segment (start 121.2246 51.19705) (end 121.2246 51.69705) (width 0.12) (layer "In2.Cu") (net "/DQS5_N") (uuid "18d05000-0018-4000-8000-000000000062"))
+	(segment (start 121.2246 51.69705) (end 121.6746 52.14705) (width 0.12) (layer "In2.Cu") (net "/DQS5_N") (uuid "18d05000-0018-4000-8000-000000000063"))
+	(segment (start 121.6746 52.14705) (end 121.6746 52.4213) (width 0.12) (layer "In2.Cu") (net "/DQS5_N") (uuid "18d05000-0018-4000-8000-000000000064"))
+	(segment (start 133.1 45.723) (end 133.1 46.1115) (width 0.12) (layer "F.Cu") (net "/DQS6_N_IC") (uuid "18d05000-0018-4000-8000-000000000070"))
+	(segment (start 133.1 46.1115) (end 133.85 46.8615) (width 0.12) (layer "F.Cu") (net "/DQS6_N_IC") (uuid "18d05000-0018-4000-8000-000000000071"))
+	(segment (start 133.85 46.8615) (end 133.85 47.3615) (width 0.12) (layer "F.Cu") (net "/DQS6_N_IC") (uuid "18d05000-0018-4000-8000-000000000072"))
+	(segment (start 133.85 47.3615) (end 133.1 48.1115) (width 0.12) (layer "F.Cu") (net "/DQS6_N_IC") (uuid "18d05000-0018-4000-8000-000000000073"))
+	(segment (start 133.1 48.1115) (end 133.1 48.5) (width 0.12) (layer "F.Cu") (net "/DQS6_N_IC") (uuid "18d05000-0018-4000-8000-000000000074"))
+	(segment (start 131.3 53.32) (end 131.3 52.96425) (width 0.12) (layer "In5.Cu") (net "/DQS6_N") (uuid "18d05000-0018-4000-8000-000000000080"))
+	(segment (start 131.3 52.96425) (end 130.75 52.41425) (width 0.12) (layer "In5.Cu") (net "/DQS6_N") (uuid "18d05000-0018-4000-8000-000000000081"))
+	(segment (start 130.75 52.41425) (end 130.75 51.91425) (width 0.12) (layer "In5.Cu") (net "/DQS6_N") (uuid "18d05000-0018-4000-8000-000000000082"))
+	(segment (start 130.75 51.91425) (end 131.3 51.36425) (width 0.12) (layer "In5.Cu") (net "/DQS6_N") (uuid "18d05000-0018-4000-8000-000000000083"))
+	(segment (start 131.3 51.36425) (end 131.3 51.0085) (width 0.12) (layer "In5.Cu") (net "/DQS6_N") (uuid "18d05000-0018-4000-8000-000000000084"))
+	(segment (start 147 45.5) (end 147 45.7989) (width 0.12) (layer "In2.Cu") (net "/DQS7_N_IC") (uuid "18d05000-0018-4000-8000-000000000090"))
+	(segment (start 147 45.7989) (end 146.75 46.0489) (width 0.12) (layer "In2.Cu") (net "/DQS7_N_IC") (uuid "18d05000-0018-4000-8000-000000000091"))
+	(segment (start 146.75 46.0489) (end 146.75 46.5489) (width 0.12) (layer "In2.Cu") (net "/DQS7_N_IC") (uuid "18d05000-0018-4000-8000-000000000092"))
+	(segment (start 146.75 46.5489) (end 147 46.7989) (width 0.12) (layer "In2.Cu") (net "/DQS7_N_IC") (uuid "18d05000-0018-4000-8000-000000000093"))
+	(segment (start 147 46.7989) (end 147 47.0978) (width 0.12) (layer "In2.Cu") (net "/DQS7_N_IC") (uuid "18d05000-0018-4000-8000-000000000094"))
 )

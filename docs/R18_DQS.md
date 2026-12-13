@@ -1,0 +1,3 @@
+# R18 experimental DQS tuning — HOLD
+
+10 monotonic detours, 40 net additional track segments, no added vias. Local geometric regression: 8170 surviving objects, no disconnected existing modeled copper components, no new modeled clearance violations; 0.233106 mm minimum nearby new copper clearance. Geometry-only delay model: 88/88 data paths and 240/240 CA paths resolved. DQS worst pair mismatch 27.832 → 21.124 ps; mean 12.961 → 8.835 ps. Worst full byte-lane delay span remains 110.736 ps. These are model results with assumed dielectric and no package or channel models, not SI or fabrication certification. R17 main unchanged pending native evidence and coupled SI review. R18 is not a production release.
