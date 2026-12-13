@@ -131697,7 +131697,7 @@
 	(segment (start 110.41 53.55) (end 110.66 53.8) (width 0.12) (layer "In4.Cu") (net "/SA0") (uuid "47934e61-71f4-5d7c-ab15-95c9d10f2d9e"))
 	(segment (start 110.66 53.8) (end 111.44 53.8) (width 0.12) (layer "In4.Cu") (net "/SA0") (uuid "f7d29421-0e54-5f62-8d79-390a7f112284"))
 	(segment (start 111.44 53.8) (end 111.69 53.55) (width 0.12) (layer "In4.Cu") (net "/SA0") (uuid "f30c7157-fed2-571c-98c4-473c84e00003"))
-	(segment (start 111.69 53.55) (end 145.75 53.55) (width 0.12) (layer "In4.Cu") (net "/SA0") (uuid "8cba3050-04d4-5282-8bf3-c3cdaf6a98ba"))
+
 
 	(segment (start 141.6 28.8) (end 141.6 28.6) (width 0.12) (layer "F.Cu") (net "/A12_BC_N") (uuid "65ad80b6-1791-5a88-8881-874405ba368d"))
 	(segment (start 141.6 28.6) (end 141 29.2) (width 0.12) (layer "In4.Cu") (net "/A12_BC_N") (uuid "2df4eeaa-50ac-5e22-aa42-ac43e80b41cf"))
@@ -131853,7 +131853,7 @@
 	(segment (start 119.25 52.95) (end 119.175 53.025) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "e41e88c0-9ce0-5b25-99fe-77782b11691f"))
 	(segment (start 119.175 53.025) (end 117.75 53.025) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "8a140540-5007-57e7-a72d-7970db86fe62"))
 	(segment (start 117.75 53.025) (end 117.6 53.175) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "6992b16f-9515-5b7b-9927-d354941b8704"))
-	(segment (start 117.6 53.175) (end 111.825 53.175) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "fedf1489-2c53-58ef-bc91-92daf02140e3"))
+
 	(segment (start 111.825 53.175) (end 111.3 53.7) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "85712302-b832-58ad-900f-37317ab2cd0a"))
 	(segment (start 111.3 53.7) (end 103.275 53.7) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "c0c4e6d7-fc5f-566e-bd10-b16ff1d4164b"))
 	(segment (start 103.275 53.7) (end 103.2 53.775) (width 0.12) (layer "In5.Cu") (net "/PARITY") (uuid "534edebb-893b-54c4-806d-3c78dc3c3fa7"))
@@ -131872,4 +131872,17 @@
 	(via (at 139.2 40.5) (size 0.4) (drill 0.2) (layers "F.Cu" "B.Cu") (net "/PARITY") (uuid "99d64247-d7f1-5075-9bc7-14c3f7f90b2b"))
 	(via (at 136.125 46.95) (size 0.4) (drill 0.2) (layers "F.Cu" "B.Cu") (net "/PARITY") (uuid "5344bde7-9f22-53aa-97fe-8fa9af289282"))
 	(via (at 93.6 53.325) (size 0.4) (drill 0.2) (layers "F.Cu" "B.Cu") (net "/PARITY") (uuid "af29f2ab-16ce-5855-8849-d5ba4270e37d"))
+
+	(via (at 114.4 53.3) (size 0.4) (drill 0.2) (layers "F.Cu" "B.Cu") (net "/GND") (uuid "d055faf9-293c-4b8e-9e37-f2c976134b0f"))
+	(segment (start 114.3 54.9) (end 114.4 53.3) (width 0.120000) (layer "B.Cu") (net "/GND") (uuid "0abe3783-85dc-46b5-84b5-cd9935e2aad3"))
+	(segment (start 111.69 53.55) (end 113.6 53.55) (width 0.120000) (layer "In4.Cu") (net "/SA0") (uuid "1973f4f1-5d58-49a4-b1e4-438cdfc0cca9"))
+	(segment (start 113.6 53.55) (end 113.85 53.8) (width 0.120000) (layer "In4.Cu") (net "/SA0") (uuid "0af90d82-5aa8-4e48-a768-e5675f389988"))
+	(segment (start 113.85 53.8) (end 114.95 53.8) (width 0.120000) (layer "In4.Cu") (net "/SA0") (uuid "f7666a83-1f32-4ad3-b9eb-56ec0b0b05df"))
+	(segment (start 114.95 53.8) (end 115.2 53.55) (width 0.120000) (layer "In4.Cu") (net "/SA0") (uuid "b0e61a14-d2ad-44b8-9ef6-785f66994a47"))
+	(segment (start 115.2 53.55) (end 145.75 53.55) (width 0.120000) (layer "In4.Cu") (net "/SA0") (uuid "110037d8-e365-456f-bba7-0d72be61eda6"))
+	(segment (start 117.6 53.175) (end 115.356068 53.175) (width 0.120000) (layer "In5.Cu") (net "/PARITY") (uuid "26dd254d-2ca6-4c58-876a-88075592bbaf"))
+	(segment (start 115.356068 53.175) (end 115.081068 52.9) (width 0.120000) (layer "In5.Cu") (net "/PARITY") (uuid "5e6880fa-5aa9-4ba8-a638-a0c95775a85c"))
+	(segment (start 115.081068 52.9) (end 114.031068 52.9) (width 0.120000) (layer "In5.Cu") (net "/PARITY") (uuid "0528ff45-a035-43b3-afbf-9fc8af7b9ecb"))
+	(segment (start 114.031068 52.9) (end 113.756068 53.175) (width 0.120000) (layer "In5.Cu") (net "/PARITY") (uuid "ef1bd19e-ac43-40fd-a907-fca39d3a8565"))
+	(segment (start 113.756068 53.175) (end 111.825 53.175) (width 0.120000) (layer "In5.Cu") (net "/PARITY") (uuid "dd8544c6-a50e-492a-ac8c-2a0fa3d94a2f"))
 )
