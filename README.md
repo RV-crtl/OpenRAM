@@ -1,11 +1,7 @@
-# OpenRAM D4
+# OpenRAM D4 — R12
 
-**R11 engineering candidate — HOLD / NOT FOR FABRICATION.**
+**Engineering HOLD — NOT FOR FABRICATION.** 288-contact DDR4 UDIMM; 8 GiB single-rank x64 base target, 3200 MT/s unverified.
 
-DDR4 full-size 288-contact UDIMM, single rank x64, 8 GiB base target with conditional 16 GiB density variant. No validated data rate.
+The complete revised KiCad project and test evidence are present in [source/OpenRAM_D4_R12.zip](source/OpenRAM_D4_R12.zip), verified against its original Git blob SHA. GitHub Actions hydrates the exact source, commits the materialized project on main, and runs native ERC/DRC/parity with zone refill. Source archive SHA256: `7230fa75399fca870bd0c4428363445ca75c7e8d1080432d6aa501eaf97b4ff4`.
 
-[Read R11 measured mechanical and routing audit](docs/R11_audit.md). The R11 change set is committed in engineering/R11_patch.json, with hash-locked application in tools/apply_r11.py and nominal geometry check in tools/mechanical_audit.py.
-
-**Repository source status:** full CAD pair is absent; the patch requires the R10 board. Native workflow cannot pass until the complete source is present. Last native evidence remains R08 (94 open connections); R11 native result unavailable. Never treat patch, geometry or CI infrastructure checks as fabrication approval.
-
-Full local R11 engineering package contains the KiCad project, BOM and detailed test evidence. No release Gerbers until connectivity, manufacturer stack-up, signal/power integrity, SPD, sourcing, assembly and full mechanical requirements are qualified.
+R12: five fewer modeled pad-bearing components relative to R11 (three PARITY joins, A12_BC_N, GND plane access). 1333 pads unchanged; 16 nominal mechanical checks and 288 connector pin map checks pass locally. No new modeled clearance violations. Native R12 result pending. Last native baseline R08: 94 unconnected items. R12 conditional estimate: 84. No fabrication, purchase or host insertion until native connectivity, stack-up, timing/SI/PI, BOM availability, SPD and physical qualification gates are passed.
