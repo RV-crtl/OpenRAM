@@ -1,0 +1,3 @@
+# R22 — A0/A4 branch reconstruction candidate
+
+HOLD. R21 clock reconstruction passed strict native checks in run 49129685777. R22 replaces A0 left-bank entry and A4 right-bank entry, preserving the remainder of the connected routes. A0 worst modeled relative clock offset magnitude 398.927 -> 53.726 ps; A4 299.769 -> 109.932 ps (R20 to R22). Synchronous CA worst positive offset still 366.062 ps (A6); no coupled SI qualification. Three total extra vias vs R20. The estimated worst differential clock mismatch remains 34.247 ps. The exact R22 PCB source blob is dd47f8e68a891a02f11685fe1bd238c34e790056. Native validation required. No manufacture authorized.
