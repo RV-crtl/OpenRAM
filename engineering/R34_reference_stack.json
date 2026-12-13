@@ -1,0 +1,88 @@
+{
+  "status": "PROVISIONAL ONLY, not vendor IBIS or approved stackup",
+  "source": "R29 review of JEDEC UDIMM Table 16; Alliance 8Gb Rev1.0 nominal driver 34/48 ohm",
+  "layers": [
+    {
+      "name": "F.Cu",
+      "copper_mm": 0.045
+    },
+    {
+      "name": "In1.Cu",
+      "copper_mm": 0.015
+    },
+    {
+      "name": "In2.Cu",
+      "copper_mm": 0.015
+    },
+    {
+      "name": "In3.Cu",
+      "copper_mm": 0.015
+    },
+    {
+      "name": "In4.Cu",
+      "copper_mm": 0.015
+    },
+    {
+      "name": "In5.Cu",
+      "copper_mm": 0.015
+    },
+    {
+      "name": "In6.Cu",
+      "copper_mm": 0.015
+    },
+    {
+      "name": "B.Cu",
+      "copper_mm": 0.045
+    }
+  ],
+  "dielectric_mm": [
+    0.07,
+    0.08,
+    0.42,
+    0.08,
+    0.42,
+    0.08,
+    0.07
+  ],
+  "nominal_contact_stack_mm": 1.4,
+  "mask_note": "0 in CAD stackup to preserve bare plated contact datum; soldermask on body not modeled. Real mask and plating require manufacturer agreement.",
+  "assumptions": {
+    "Dk": [
+      3.6,
+      4.1,
+      4.6
+    ],
+    "Df": [
+      0.012,
+      0.02,
+      0.025
+    ],
+    "input_cap_pf": [
+      0.5,
+      1.2,
+      2
+    ],
+    "package_inductance_nh": [
+      0.25,
+      1,
+      2
+    ],
+    "package_resistance_ohm": [
+      0.1,
+      0.5,
+      1
+    ],
+    "ODT_ohm": [
+      40,
+      60,
+      120,
+      240
+    ],
+    "source_ohm": [
+      34,
+      48
+    ],
+    "series_ohm": 15
+  },
+  "note": "Ranges are engineering sensitivity assumptions, not measured limits. The existing schematic symbol remains unchanged. Host models and differential/coupled extraction absent."
+}

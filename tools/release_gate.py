@@ -6,7 +6,8 @@ root=pathlib.Path(__file__).resolve().parents[1]; errors=[]; board=None
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 try:
     board=next((root/'project').glob('*.kicad_pcb')); text=board.read_text()
-    if not re.search(r'\(stackup\s',text): errors.append('Explicit manufacturer stack-up absent')
+    if not re.search(r'\(stackup\s',text): errors.append('Explicit stack-up absent')
+    if (root/'engineering/R34_reference_stack.json').exists(): errors.append('R34 reference stack-up provisional; manufacturer-approved replacement and validation required')
     report=gate(root/'project',root/'reports')
     if not report.get('native_electrical_pass'): errors.append('Native electrical gate not passed')
     hashes=(root/'reports/source-hashes.txt').read_text().splitlines()
