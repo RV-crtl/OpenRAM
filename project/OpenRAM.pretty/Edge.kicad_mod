@@ -2,6 +2,8 @@
 (attr smd exclude_from_pos_files exclude_from_bom)
 (property "Reference" "REF**" (at 66.675 26.8 0) (layer "F.Fab")  (effects (font (size 0.65 0.65) (thickness 0.12))))
 (property "Value" "Edge" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.12))))
+(fp_rect (start 2.9 28.5) (end 130.45 31.25) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
+(fp_rect (start 2.9 28.5) (end 130.45 31.25) (stroke (width 0.05) (type default)) (fill none) (layer "B.CrtYd"))
 (pad "1" connect rect (at 3.35000 29.65000) (size 0.6 2.00000) (layers "F.Cu" "F.Mask"))
 (pad "2" connect rect (at 4.20000 29.65000) (size 0.6 2.00000) (layers "F.Cu" "F.Mask"))
 (pad "3" connect rect (at 5.05000 29.65000) (size 0.6 2.00000) (layers "F.Cu" "F.Mask"))

@@ -37,7 +37,14 @@
           "diameter": 0.4,
           "drill": 0.2
         }
-      ]
+      ],
+      "rule_severities": {
+        "missing_courtyard": "warning",
+        "track_not_centered_on_via": "warning",
+        "tuning_profile_track_geometries": "warning",
+        "footprint_filters_mismatch": "warning",
+        "footprint_type_mismatch": "warning"
+      }
     }
   },
   "net_settings": {
@@ -66,5 +73,13 @@
   },
   "text_variables": {
     "STATUS": "ENGINEERING HOLD - NO FABRICATION"
+  },
+  "erc": {
+    "rule_severities": {
+      "single_global_label": "warning",
+      "four_way_junction": "warning",
+      "simulation_model_issue": "warning",
+      "footprint_filter": "warning"
+    }
   }
 }
