@@ -52,5 +52,11 @@
     "path": "",
     "sha256": "",
     "board_sha256": ""
+  },
+  "independent_review": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
   }
 }
