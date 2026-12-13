@@ -1,0 +1,55 @@
+name: R19 timing candidate native verification
+on:
+  push:
+    branches: [r19-timing-tuning]
+    paths: ['engineering/R19_patch.b64', 'tools/apply_r19.py', '.github/workflows/r19-timing.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Materialize candidate
+        run: |
+          python tools/apply_r19.py
+          mkdir -p reports native-work
+          python tools/mechanical_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
+          python tools/pinmap_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
+          cp -a project/. native-work/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add project/OpenRAM_D4_R09.kicad_pcb
+          git commit -m 'Materialize R19 timing geometry candidate (HOLD)'
+          git push origin HEAD:r19-timing-tuning
+      - name: Native validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          docker pull "$image"
+          opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -v "$PWD:/work" -w /work)
+          cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
+          cli version > reports/version.log
+          sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro > reports/source-hashes.txt
+          set +e
+          cli sch erc --format json --severity-all --exit-code-violations --output reports/erc.json native-work/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1; echo $? > reports/erc.exit
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json native-work/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1; echo $? > reports/drc.exit
+          cli sch export netlist --output reports/native.net native-work/OpenRAM_D4_R09.kicad_sch > reports/netlist.log 2>&1; echo $? > reports/netlist.exit
+          set -e
+          cat reports/erc.log reports/drc.log reports/netlist.log
+          sha256sum native-work/*.kicad_pcb > reports/filled-board-hash.txt
+          python tools/native_gate.py project reports
+      - name: Manufacturing release gate
+        if: always()
+        run: python tools/release_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R19-native-qualification
+          path: |
+            reports/
+            native-work/*.kicad_pcb
+          if-no-files-found: error
