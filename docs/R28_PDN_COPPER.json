@@ -1,6 +1,6 @@
 {
   "board_commit": "17e3da69fd0f4848d71bb41e51d4caee8327abf6",
-  "method": "Widen outer-layer supply/ground tracks of length >=0.5 mm up to 0.30 mm, sequential clearance screen 0.15 mm other net copper and 0.25 mm board edge; conservative circumcircle for rectangular pads. No track centerline, via, signal, plane or footprint changes. Same-net contacts allowed. Native DRC pending. Sum L/W is only a geometric resistance proxy, not measured series path or PDN impedance.",
+  "method": "Widen outer-layer supply/ground tracks of length >=0.5 mm up to 0.30 mm, sequential clearance screen 0.15 mm other net copper and 0.25 mm board edge; conservative circumcircle for rectangular pads. No track centerline, via, signal, plane or footprint changes. Same-net contacts allowed. Native DRC passed. Sum L/W is only a geometric resistance proxy, not measured series path or PDN impedance.",
   "summary": {
     "\"/GND\"": {
       "tracks": 213,
@@ -3562,5 +3562,8 @@
       "net": "\"/GND\"",
       "layer": "\"F.Cu\""
     }
-  ]
+  ],
+  "native_run": "https://github.com/RV-crtl/OpenRAM/actions/runs/49147036451",
+  "board_sha256": "040970e13b1e7574977956ca693d0167ef81a2e70fe3753dfb0a51777a60e9d4",
+  "native_status": "PASS native ERC, DRC, unconnected and parity zero; no ignored checks; manufacturing HOLD"
 }
