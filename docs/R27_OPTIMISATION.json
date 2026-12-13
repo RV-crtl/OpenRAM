@@ -80,5 +80,7 @@
     "checked_simple_shortcuts": 186,
     "accepted": 0,
     "reason": "clearance/geometry screen; A6 U7 singled out for future coordinated multi-net rerouting. Endpoint-graph timing model has eight unresolved paths for A0/ODT0, so no full timing qualification or change to R26 signal routes."
-  }
+  },
+  "board_sha256": "5eb08887bcd8ce2426b52d39f029ee7fb2aa3f46943563d818976906f4b16779",
+  "native_status": "PASS native ERC/DRC/connectivity/parity, no ignored checks. Manufacturing release HOLD."
 }
