@@ -1,10 +1,9 @@
-# OpenRAM D4 — R26 strict engineering candidate
+# OpenRAM D4 — R27 product platform engineering candidate
 
 **Native ERC/DRC/connectivity/parity PASS; manufacturing HOLD.**
 
-Current PCB: `project/OpenRAM_D4_R09.kicad_pcb` (historical filename retained); SHA256 `a40d4d579b158caa17c2420500abb37cd0c7f6c7984808273350ec046eae596e`. [Native KiCad 10.0.8 verification](https://github.com/RV-crtl/OpenRAM/actions/runs/49144055929) passed: zero ERC, DRC, unconnected items, parity discrepancies and ignored checks. Manufacturing release gate failed as intended.
+PCB: `project/OpenRAM_D4_R09.kicad_pcb` (historical filename retained); SHA256 `5eb08887bcd8ce2426b52d39f029ee7fb2aa3f46943563d818976906f4b16779`. [Native KiCad 10.0.8 verification](https://github.com/RV-crtl/OpenRAM/actions/runs/49145488246) passed with zero ERC, DRC, opens, parity and ignored checks; manufacturing release gate failed as intended.
 
-R25: 106 redundant track objects removed without changing copper coverage. [R25 audit](docs/R25_MANUFACTURING_CLOSURE.md).
-R26: 12 additional ground stitching vias; 728 signal via proximity screen; distance >5 mm count 38 to 4. [R26 results](docs/R26_GROUND_COVERAGE.json). This is a geometry proxy, not SI/PI validation.
+R27: reoptimized 12 GND stitching via positions with fixed hole count, worst distance 6.489 to 5.811 mm; 186 rejected CA route candidates; no changes to validated signal tracks or edge outline. [Quantified results](docs/R27_OPTIMISATION.json).
 
-Eight-layer 288-contact full-size DDR4 UDIMM; target 8 GB DDR4-3200, not a demonstrated operating specification. No qualified BOM substitution, approved SPD image, manufacturer stack-up, SI/PI or independent manufacturing signoff. Do not fabricate, purchase components or insert into a host. Main remains the earlier baseline. [R24 changes](docs/R24_CLEANUP.md).
+Target 8 GB DDR4-3200 x64 single-rank non-ECC MO-309 UDIMM; separate 16 GB candidate requires exact DRAM qualification and SPD. [Product platform, commercial and DFM requirements](docs/R27_PRODUCT_PLATFORM.md). New tools: `python tools/platform_economics.py`, `python tools/strict_spd.py IMAGE --capacity 8` and `python tools/test_platform.py`. Strict SPD screens synthetic fixtures only, not a production image. No qualified BOM, manufacturer stackup, SPD, SI/PI, fit certification or independent signoff. Do not fabricate, purchase components or insert into a host. Main remains earlier baseline; R26 is preserved. [R25 audit](docs/R25_MANUFACTURING_CLOSURE.md) and [R26 results](docs/R26_GROUND_COVERAGE.json).
