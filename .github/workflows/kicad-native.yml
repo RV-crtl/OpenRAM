@@ -1,0 +1,46 @@
+name: KiCad native validation
+on:
+  push:
+    paths: ['project/**', 'BOM.csv', 'tools/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preflight
+        run: |
+          test -f project/OpenRAM_D4_R09.kicad_pcb
+          test -f project/OpenRAM_D4_R09.kicad_sch
+          test -f BOM.csv
+          python tools/test_gates.py
+      - name: Native KiCad verification
+        run: |
+          mkdir -p native-work reports
+          cp -a project/. native-work/
+          docker pull kicad/kicad:10.0.8-full
+          cli() { docker run --rm -v "$PWD:/work" -w /work --entrypoint kicad-cli kicad/kicad:10.0.8-full "$@"; }
+          cli version > reports/version.log
+          sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro > reports/source-hashes.txt
+          set +e
+          cli sch erc --format json --severity-all --exit-code-violations --output reports/erc.json native-work/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1; echo $? > reports/erc.exit
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json native-work/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1; echo $? > reports/drc.exit
+          cli sch export netlist --output reports/native.net native-work/OpenRAM_D4_R09.kicad_sch > reports/netlist.log 2>&1; echo $? > reports/netlist.exit
+          set -e
+          sha256sum native-work/*.kicad_pcb > reports/filled-board-hash.txt
+          python tools/native_gate.py project reports
+      - name: Manufacturing release gate
+        if: always()
+        run: python tools/release_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-verification
+          path: |
+            reports/
+            native-work/*.kicad_pcb
+          if-no-files-found: warn
