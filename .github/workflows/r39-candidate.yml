@@ -1,0 +1,75 @@
+name: R39 candidate native validation
+on:
+  push:
+    branches: [r39-data-clean]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: openram-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Materialize R39 candidate
+        run: python tools/apply_r39.py
+      - name: Source and geometry tests
+        run: |
+          mkdir -p reports native-work
+          test -f project/OpenRAM_D4_R09.kicad_pcb
+          test -f project/OpenRAM_D4_R09.kicad_sch
+          test -f BOM.csv
+          # Record immutable CAD identity before any native zone refill.
+          sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro
+          python tools/test_gates.py
+          python tools/test_platform.py
+          python tools/test_spd_candidate.py
+          python tools/standards_preflight.py project/OpenRAM_D4_R09.kicad_pcb | tee reports/standards-preflight.json
+          python tools/mechanical_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
+          python tools/pinmap_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
+      - name: Native KiCad verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a project/. native-work/
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          docker pull "$image"
+          # Match runner ownership; the image's default user cannot save to runner-owned mounts.
+          opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -e XDG_CACHE_HOME=/tmp/kicad-cache -v "$PWD:/work" -w /work)
+          docker run "${opts[@]}" --entrypoint sh "$image" -c 'touch reports/.write-test native-work/.write-test && rm reports/.write-test native-work/.write-test'
+          cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
+          cli version > reports/version.log
+          sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro > reports/source-hashes.txt
+          set +e
+          cli sch erc --format json --severity-all --exit-code-violations --output reports/erc.json native-work/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1; echo $? > reports/erc.exit
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json native-work/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1; echo $? > reports/drc.exit
+          cli sch export netlist --output reports/native.net native-work/OpenRAM_D4_R09.kicad_sch > reports/netlist.log 2>&1; echo $? > reports/netlist.exit
+          set -e
+          cat reports/erc.log reports/drc.log reports/netlist.log
+          sha256sum native-work/*.kicad_pcb > reports/filled-board-hash.txt
+          python tools/native_gate.py project reports
+      - name: Commit native-verified candidate source
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add project/OpenRAM_D4_R09.kicad_pcb
+          git commit -m 'Materialize native-verified R39 CAD (engineering HOLD)'
+          git push origin HEAD:r39-data-clean
+      - name: Manufacturing release gate
+        if: always()
+        run: python tools/release_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-verification
+          path: |
+            reports/
+            project/
+            native-work/*.kicad_pcb
+          if-no-files-found: error
