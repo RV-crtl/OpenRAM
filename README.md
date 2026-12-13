@@ -1,20 +1,22 @@
-# OpenRAM D4 — R14
+# OpenRAM D4 — R17
 
-**Engineering HOLD — NOT FOR FABRICATION.** Full-size 288-contact DDR4 UDIMM; 8 GiB single-rank x64 base target. 3200 MT/s is not validated.
+**Native electrical checks PASS — manufacturing HOLD.** Full-size DDR4 288-contact UDIMM; 8 GiB single-rank x64 base target. 3200 MT/s is not validated.
 
-## Current native baseline
+## Verified routing closure
 
-[KiCad 10.0.8 run 49097877419](https://github.com/RV-crtl/OpenRAM/actions/runs/49097877419) tested source commit `10ded1a5e5dddb290153c7c5ac5f0e1e7019ef28`, now on main.
+[KiCad 10.0.8 native run 49101729830](https://github.com/RV-crtl/OpenRAM/actions/runs/49101729830) tested source commit `dc7de2eaf5e043ab24ea0895a5cb808a6e54a771`, now promoted to main. The native gate passed. Full reports and zone-filled board: [native verification artifact](https://github.com/RV-crtl/OpenRAM/actions/runs/49101729830/artifacts/16670458810).
 
-| Check | R12 | R14 |
+| Check | R14 | R17 |
 |---|---:|---:|
-| ERC violations | 0 | 0 |
-| DRC violations excluding unconnected items | 0 | 0 |
-| Unconnected items | 84 | 83 |
-| Schematic parity issues | 0 | 0 |
+| Unconnected items | 83 | 0 |
+| Other DRC findings | 0 | 0 |
+| ERC findings | 0 | 0 |
+| Schematic–PCB parity discrepancies | 0 | 0 |
+| Nominal mechanical checks | 16/16 | 16/16 |
+| Connector edge pin map | 288/288 | 288/288 |
 
-R14 adds a verified ground plane escape for J1 contact 246, with local SA0 and PARITY detours. The native JSON reports and zone-filled board were saved. Geometry and pin-map tests passed. [Repair record](docs/R14_power_repair.md). The fabrication gate correctly fails.
+PCB SHA256: `631bbc5c48a1536c899d6ad43c5424ee3f3618cf84f95c28b24cef0c6e596688`. Schematic and project settings unchanged. R17 retains eight layers, nominal 133.35 × 31.25 × 1.40 mm dimensions, 1333 pads and all connector net names. Enabled native checks pass without lowering clearance rules. Four default ERC and five default DRC ignored checks still require review.
 
-The complete current CAD sources are in [project/](project/); the [R12 archive](source/OpenRAM_D4_R12.zip) is historical only. Two independent router trials ran out of their initial 240-second budgets before saving sessions; revised [existing-board trial](https://github.com/RV-crtl/OpenRAM/actions/runs/49097370658) and [fanout-first trial](https://github.com/RV-crtl/OpenRAM/actions/runs/49097374292) use a larger job budget and skip redundant fanout, with isolated network and native DRC checks. Experimental branches are not manufacturing sources.
+[R17 CAD sources](project/). [R16 timing diagnostic](docs/R16_timing_diagnostic.md) identifies planar route-length spreads of approximately 8.8–16.1 mm across byte lanes; this is not electrical timing signoff. [R17 cleanup](docs/R17_cleanup.md).
 
-Release requires complete connectivity, review of ignored checks, fabricator-qualified stack-up/impedance and gold-finger details, SI/PI and timing, verified SPD and qualified BOM. No purchases, fabrication, or host insertion until release.
+**Manufacturing release remains blocked:** qualified manufacturer impedance stack-up, path-specific DDR4 topology/timing and SI/PI, SPD, available qualified BOM, full mechanical/DFM and independent approval. Production qualification additionally requires prototype testing. No fabrication or purchases authorized. The historical R12 archive is not the current design.
