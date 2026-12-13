@@ -1,0 +1,73 @@
+{
+  "vias": 1146,
+  "signals": 728,
+  "pads": 1333,
+  "tracks": 5747,
+  "candidates": 742,
+  "chosen": [
+    [
+      135.24,
+      29.6
+    ],
+    [
+      82.29,
+      50.54
+    ],
+    [
+      115.73,
+      29.58
+    ],
+    [
+      125.78,
+      31.26
+    ],
+    [
+      140.54,
+      30.75
+    ],
+    [
+      111.56,
+      27.5
+    ],
+    [
+      129.58,
+      31.35
+    ],
+    [
+      34.72,
+      50.74
+    ],
+    [
+      92.02,
+      42.04
+    ],
+    [
+      147.9,
+      50.98
+    ],
+    [
+      74.35,
+      36.68
+    ],
+    [
+      81.18,
+      46.85
+    ]
+  ],
+  "before": {
+    "max": 9.03350908783513,
+    "p95": 5.20967122571089,
+    "mean": 2.128484390852545,
+    "over3": 164,
+    "over5": 38
+  },
+  "after": {
+    "max": 6.488961816808598,
+    "p95": 3.5442269820089094,
+    "mean": 1.8858849817669567,
+    "over3": 121,
+    "over5": 4
+  },
+  "method": "Greedy minimization of squared excess distance above 2.5 mm; 12 via cap, 1.2 mm new-via spacing, conservative copper geometry clearance; through vias bridge nominal In1/In6 ground planes. Geometry proxy only, not measured SI/PI.",
+  "native_status": "pending"
+}
