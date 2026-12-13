@@ -1,0 +1,96 @@
+name: R15 routing closure
+on:
+  push:
+    branches: [r15-routing-closure]
+    paths: ['engineering/R15_patch.b64']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: R13-experimental-not-for-fabrication
+          path: router-origin
+          run-id: 49097374292
+          github-token: ${{ github.token }}
+      - name: Apply hash-locked geometry repairs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports native-work
+          python - <<'PY'
+          import pathlib, hashlib, json, zlib, base64, re
+          p=pathlib.Path("router-origin/candidate/OpenRAM_D4_R09.kicad_pcb")
+          patch=json.loads(zlib.decompress(base64.b64decode(pathlib.Path("engineering/R15_patch.b64").read_text())))
+          def sha(s): return hashlib.sha256(s).hexdigest()
+          assert sha(p.read_bytes())==patch["source_sha256"]
+          s=p.read_bytes().decode()
+          def blocks(text,tag,indent):
+              tab="\t"*indent
+              for m in re.finditer(r"^"+tab+r"\("+tag+r"(?=\s)",text,re.M):
+                  end=text.find("\n",m.start())
+                  first=text[m.start():end]
+                  if first.count("(")==first.count(")"):yield first
+                  else:
+                      z=re.search(r"^"+tab+r"\)\s*$",text[end:],re.M)
+                      assert z,tag
+                      yield text[m.start():end+z.end()].rstrip()
+          ids={}
+          for tag in ("segment","via"):
+              for b in blocks(s,tag,1):
+                  u=re.search(r'\(uuid "([^"]+)"\)',b)[1]
+                  assert u not in ids
+                  ids[u]=b
+          for u in patch["remove"]:
+              assert u in ids
+              s=s.replace(ids[u],"",1)
+          for b in list(blocks(s,"filled_polygon",2)):s=s.replace(b,"",1)
+          s=s.rstrip()[:-1]+"\n"+"\n".join(patch["add"])+"\n)\n"
+          assert sha(s.encode())==patch["candidate_sha256"]
+          pathlib.Path("project/OpenRAM_D4_R09.kicad_pcb").write_bytes(s.encode())
+          pathlib.Path("reports/local_evidence.json").write_text(json.dumps(patch["evidence"],indent=2))
+          PY
+          python tools/mechanical_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
+          python tools/pinmap_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
+          python tools/test_gates.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add project/OpenRAM_D4_R09.kicad_pcb
+          git commit -m 'Materialize R15 corrected routing candidate (HOLD)'
+          git push origin HEAD:r15-routing-closure
+      - name: Native KiCad ERC DRC parity and refill
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a project/. native-work/
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          docker pull "$image"
+          opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -v "$PWD:/work" -w /work)
+          cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
+          cli version > reports/version.log
+          sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro > reports/source-hashes.txt
+          set +e
+          cli sch erc --format json --severity-all --exit-code-violations --output reports/erc.json native-work/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1; echo $? > reports/erc.exit
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json native-work/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1; echo $? > reports/drc.exit
+          cli sch export netlist --output reports/native.net native-work/OpenRAM_D4_R09.kicad_sch > reports/netlist.log 2>&1; echo $? > reports/netlist.exit
+          set -e
+          cat reports/erc.log reports/drc.log reports/netlist.log
+          sha256sum native-work/*.kicad_pcb > reports/filled-board-hash.txt
+          python tools/native_gate.py project reports
+      - name: Manufacturing release gate
+        if: always()
+        run: python tools/release_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R15-native-qualification
+          path: |
+            reports/
+            native-work/*.kicad_pcb
+          if-no-files-found: error
