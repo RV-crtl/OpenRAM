@@ -1,0 +1,162 @@
+{
+  "source": "Alliance Memory AS4C2G8D4A-62BCN x8 component in 16Gb IBIS v5.0, revision 1.0 Aug 2024",
+  "url": "https://www.alliancememory.com/wp-content/uploads/as4c1g16d4a-ibis.ibs",
+  "checked": 624,
+  "matched": 624,
+  "errors": [],
+  "assumptions": [
+    {
+      "ref": "U7",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U7-NC-PadA3)"
+    },
+    {
+      "ref": "U7",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U7",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U7-NC-PadN7)"
+    },
+    {
+      "ref": "U2",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U2-NC-PadA3)"
+    },
+    {
+      "ref": "U2",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U2",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U2-NC-PadN7)"
+    },
+    {
+      "ref": "U4",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U4-NC-PadA3)"
+    },
+    {
+      "ref": "U4",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U4",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U4-NC-PadN7)"
+    },
+    {
+      "ref": "U5",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U5-NC-PadA3)"
+    },
+    {
+      "ref": "U5",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U5",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U5-NC-PadN7)"
+    },
+    {
+      "ref": "U6",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U6-NC-PadA3)"
+    },
+    {
+      "ref": "U6",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U6",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U6-NC-PadN7)"
+    },
+    {
+      "ref": "U3",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U3-NC-PadA3)"
+    },
+    {
+      "ref": "U3",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U3",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U3-NC-PadN7)"
+    },
+    {
+      "ref": "U1",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U1-NC-PadA3)"
+    },
+    {
+      "ref": "U1",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U1",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U1-NC-PadN7)"
+    },
+    {
+      "ref": "U8",
+      "pin": "A3",
+      "sig": "TDQS_c",
+      "actual": "unconnected-(U8-NC-PadA3)"
+    },
+    {
+      "ref": "U8",
+      "pin": "G9",
+      "sig": "TEN",
+      "actual": "/GND"
+    },
+    {
+      "ref": "U8",
+      "pin": "N7",
+      "sig": "A17",
+      "actual": "unconnected-(U8-NC-PadN7)"
+    }
+  ],
+  "package_flight_time_nominal_ps": {
+    "ck_t": 31.408,
+    "ck_c": 32.258,
+    "dqs_t": 35.418,
+    "dqs_c": 34.689,
+    "ca_min": 27.7,
+    "ca_max": 35.483
+  },
+  "qualification": "Pin-name correlation only; 16Gb candidate, no exact datasheet ball function, package orientation, land, SI/PI or SPD signoff. TEN grounded, TDQS disabled, A17 NF left NC, ZQ model name NC is not pin function. Latest July 2025 datasheet required."
+}
