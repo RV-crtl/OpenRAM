@@ -1,0 +1,21 @@
+{
+  "status": "Engineering HOLD. Native R34 found 10 errors on two nets touching no-connect pads; no other violations. Restore only the two implicated original R33 track segments, remove 10 replacement tracks. Re-run native checks; no exemptions.",
+  "removed": [
+    "34000000-0000-4000-8000-000000000112",
+    "34000000-0000-4000-8000-000000000113",
+    "34000000-0000-4000-8000-000000000114",
+    "34000000-0000-4000-8000-000000000115",
+    "34000000-0000-4000-8000-000000000116",
+    "34000000-0000-4000-8000-000000000067",
+    "34000000-0000-4000-8000-000000000068",
+    "34000000-0000-4000-8000-000000000069",
+    "34000000-0000-4000-8000-000000000070",
+    "34000000-0000-4000-8000-000000000071"
+  ],
+  "restored": [
+    "f2a00fd6-ff49-44eb-84d3-8af7acfb3243",
+    "0b1ec9ec-a21e-4bb2-afb8-a0693d2229af"
+  ],
+  "reference_stack": "unchanged",
+  "net_count_after": 22
+}
