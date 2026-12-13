@@ -1,0 +1,54 @@
+name: R20 strict native audit
+on:
+  push:
+    branches: [r20-dfm-audit]
+    paths: ['.github/workflows/r20-strict.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable default-ignored checks in isolated copy
+        run: |
+          mkdir -p strict reports
+          cp -a project/. strict/
+          python - <<'PY'
+          import pathlib,json
+          p=next(pathlib.Path('strict').glob('*.kicad_pro'))
+          j=json.loads(p.read_text())
+          for key in ['missing_courtyard','track_not_centered_on_via','tuning_profile_track_geometries','footprint_filters_mismatch','footprint_type_mismatch']:
+              j['board']['design_settings'].setdefault('rule_severities',{})[key]='warning'
+          for key in ['single_global_label','four_way_junction','simulation_model_issue','footprint_filter']:
+              j.setdefault('erc',{}).setdefault('rule_severities',{})[key]='warning'
+          p.write_text(json.dumps(j,indent=2))
+          PY
+      - name: Native diagnostic
+        run: |
+          set -euo pipefail
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          docker pull "$image"
+          opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -v "$PWD:/work" -w /work)
+          cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
+          set +e
+          cli sch erc --format json --severity-all --exit-code-violations --output reports/strict-erc.json strict/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1
+          echo $? > reports/erc.exit
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --exit-code-violations --output reports/strict-drc.json strict/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1
+          echo $? > reports/drc.exit
+          set -e
+          cat reports/erc.log reports/drc.log
+          python - <<'PY'
+          import json,collections
+          e=json.load(open('reports/strict-erc.json'));d=json.load(open('reports/strict-drc.json'))
+          report={'erc':dict(collections.Counter(v['type'] for s in e['sheets'] for v in s['violations'])),'drc':dict(collections.Counter(v['type'] for v in d['violations'])),'opens':len(d['unconnected_items']),'parity':len(d['schematic_parity']),'ignored':{'erc':e['ignored_checks'],'drc':d['ignored_checks']}}
+          print(json.dumps(report,indent=2));open('reports/strict-summary.json','w').write(json.dumps(report,indent=2))
+          if report['erc'] or report['drc'] or report['opens'] or report['parity'] or report['ignored']['erc'] or report['ignored']['drc']:raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R20-strict-diagnostic
+          path: reports/
