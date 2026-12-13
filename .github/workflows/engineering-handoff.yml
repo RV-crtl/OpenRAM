@@ -1,0 +1,30 @@
+name: Verified engineering source package
+on:
+  push:
+    branches: [engineering-handoff]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package exact revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/openram-handoff/OpenRAM
+          git archive HEAD | tar -x -C /tmp/openram-handoff/OpenRAM
+          git rev-parse HEAD > /tmp/openram-handoff/OpenRAM/REVISION.txt
+          cd /tmp/openram-handoff/OpenRAM
+          find project -type f -print0 | sort -z | xargs -0 sha256sum > CAD_SHA256SUMS.txt
+          cd ..
+          zip -q -r "$GITHUB_WORKSPACE/OpenRAM_engineering_source.zip" OpenRAM
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenRAM-engineering-source
+          path: OpenRAM_engineering_source.zip
+          if-no-files-found: error
