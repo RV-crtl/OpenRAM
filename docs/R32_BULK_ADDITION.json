@@ -1,0 +1,48 @@
+{
+  "status": "HOLD; native CAD and electrical PI verification required",
+  "parent": "aeb5091924c0edb8b0c19cf09f7597c360f31d6a",
+  "ref": "C85",
+  "VDD_bulk_count": 4,
+  "VPP_count": 17,
+  "placement": [
+    102.2,
+    44.1
+  ],
+  "rail_via": [
+    103.2,
+    44.7
+  ],
+  "ground_via": [
+    103.2,
+    43.1
+  ],
+  "rail_route": [
+    [
+      102.2,
+      44.88
+    ],
+    [
+      102.38,
+      44.7
+    ],
+    [
+      103.2,
+      44.7
+    ]
+  ],
+  "ground_route": [
+    [
+      102.2,
+      43.32
+    ],
+    [
+      102.42,
+      43.1
+    ],
+    [
+      103.2,
+      43.1
+    ]
+  ],
+  "method": "Broadened existing-via search over full module; 0.15 mm geometric clearance; no new vias; bulk placement effectiveness must be verified."
+}
