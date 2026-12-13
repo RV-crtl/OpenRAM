@@ -1,0 +1,192 @@
+{
+  "status": "Placement only, no copper changes, no DRC or routing approval",
+  "source": "Temporary freed shared backbones with A6 and independent CK0_P/N trial paths",
+  "window_mm": [
+    125,
+    26.5,
+    151,
+    35.5
+  ],
+  "grid_mm": 0.25,
+  "screened_feasible_candidates": 5353,
+  "packed": 28,
+  "reference_point_mm": [
+    145,
+    38.3
+  ],
+  "slots": [
+    {
+      "x": 145.25,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 2.8111385593741165
+    },
+    {
+      "x": 143.75,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 3.06634962129239
+    },
+    {
+      "x": 146.5,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 3.1764760348537155
+    },
+    {
+      "x": 142.5,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 3.75366487582469
+    },
+    {
+      "x": 145,
+      "y": 33.75,
+      "angle": 90,
+      "distance_mm": 4.549999999999997
+    },
+    {
+      "x": 141.25,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 4.680010683748487
+    },
+    {
+      "x": 148.75,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 4.680010683748487
+    },
+    {
+      "x": 142.75,
+      "y": 33.5,
+      "angle": 90,
+      "distance_mm": 5.301179114121684
+    },
+    {
+      "x": 147.25,
+      "y": 33.25,
+      "angle": 90,
+      "distance_mm": 5.528562200066124
+    },
+    {
+      "x": 140,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 5.73061951275776
+    },
+    {
+      "x": 150,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 5.73061951275776
+    },
+    {
+      "x": 145,
+      "y": 32.5,
+      "angle": 90,
+      "distance_mm": 5.799999999999997
+    },
+    {
+      "x": 140.5,
+      "y": 33.75,
+      "angle": 90,
+      "distance_mm": 6.399414035675451
+    },
+    {
+      "x": 142.75,
+      "y": 32.25,
+      "angle": 90,
+      "distance_mm": 6.454843142943131
+    },
+    {
+      "x": 149.75,
+      "y": 33.75,
+      "angle": 90,
+      "distance_mm": 6.577613549000882
+    },
+    {
+      "x": 147.25,
+      "y": 32,
+      "angle": 90,
+      "distance_mm": 6.689730936293325
+    },
+    {
+      "x": 138.75,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 6.848539990392112
+    },
+    {
+      "x": 145,
+      "y": 31.25,
+      "angle": 90,
+      "distance_mm": 7.049999999999997
+    },
+    {
+      "x": 149.5,
+      "y": 32.5,
+      "angle": 90,
+      "distance_mm": 7.340980860893179
+    },
+    {
+      "x": 139.75,
+      "y": 32.5,
+      "angle": 90,
+      "distance_mm": 7.823202668984101
+    },
+    {
+      "x": 147.25,
+      "y": 30.75,
+      "angle": 90,
+      "distance_mm": 7.878134296900502
+    },
+    {
+      "x": 143.25,
+      "y": 30.5,
+      "angle": 0,
+      "distance_mm": 7.993903927368652
+    },
+    {
+      "x": 137.5,
+      "y": 35.5,
+      "angle": 0,
+      "distance_mm": 8.005623023850173
+    },
+    {
+      "x": 138.25,
+      "y": 33.75,
+      "angle": 90,
+      "distance_mm": 8.140331688573873
+    },
+    {
+      "x": 145,
+      "y": 30,
+      "angle": 90,
+      "distance_mm": 8.299999999999997
+    },
+    {
+      "x": 140.5,
+      "y": 31.25,
+      "angle": 90,
+      "distance_mm": 8.363761115670387
+    },
+    {
+      "x": 149.5,
+      "y": 31.25,
+      "angle": 90,
+      "distance_mm": 8.363761115670387
+    },
+    {
+      "x": 141.5,
+      "y": 30,
+      "angle": 90,
+      "distance_mm": 9.007774419910834
+    }
+  ],
+  "limitations": [
+    "No resistor assignment, VTT routing, clock midpoint RC or thermal/mechanical qualification",
+    "Existing other shared backbones absent; results do not imply coexistence with complete board",
+    "Must route coupled clock and command/address groups and run native DRC after placement"
+  ]
+}
