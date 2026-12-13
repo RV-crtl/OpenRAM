@@ -14,6 +14,7 @@ def gate(project,reports):
         counts={'erc':sum(len(s['violations']) for s in e['sheets']), 'drc':len(d['violations']), 'unconnected':len(d['unconnected_items']), 'parity':len(d['schematic_parity'])}
         errs.extend(k+'='+str(v) for k,v in counts.items() if v)
         ignored={'erc':e['ignored_checks'],'drc':d['ignored_checks']}
+        if any(ignored.values()):errs.append('Ignored native checks are not permitted for this revision')
         assert (r/'native.net').stat().st_size>0,'missing exported native netlist'
         return {'native_electrical_pass':not errs,'counts':counts,'ignored_checks':ignored,'errors':errs,'fabrication_ready':False}
     except (OSError,ValueError,KeyError,AssertionError,TypeError) as ex:
