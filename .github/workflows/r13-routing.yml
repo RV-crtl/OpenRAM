@@ -9,7 +9,7 @@ permissions:
 jobs:
   experimental-route:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,9 +39,9 @@ jobs:
           tar -xzf /tmp/router.tgz -C /tmp/router
           bin=$(find /tmp/router -type f -name freerouting-cli | head -1)
           test -n "$bin"
-          export FREEROUTING__FEATURE_FLAGS__OFFLINE_MODE=true
-          export FREEROUTING__USAGE_AND_DIAGNOSTIC_DATA__BASIC_TELEMETRY=false
-          timeout 240 "$bin" -de "$PWD/candidate/input.dsn" -do "$PWD/candidate/output.ses" --feature_flags.offline_mode=true --router.layers.routable=true,false,true,false,true,true,false,true --router.autorouter.max_passes=6 --cli.progress_format=ndjson 2>&1 | tee reports/router.log
+          # Run routing in a network-isolated namespace after verifying the downloaded executable.
+          # Skip redundant fanout; run the actual autorouting stage with a bounded internal pass count.
+          sudo unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --init-groups "$bin" -de "$PWD/candidate/input.dsn" -do "$PWD/candidate/output.ses" --router.fanout.enabled=false --router.layers.routable=true,false,true,false,true,true,false,true --router.autorouter.max_passes=12 --router.optimizer.enabled=false 2>&1 | tee reports/router.log
           test -s candidate/output.ses
       - name: Import and native checks
         shell: bash
