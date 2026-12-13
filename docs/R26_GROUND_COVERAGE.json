@@ -69,5 +69,7 @@
     "over5": 4
   },
   "method": "Greedy minimization of squared excess distance above 2.5 mm; 12 via cap, 1.2 mm new-via spacing, conservative copper geometry clearance; through vias bridge nominal In1/In6 ground planes. Geometry proxy only, not measured SI/PI.",
-  "native_status": "pending"
+  "native_status": "PASS: zero ERC/DRC/unconnected/parity; no ignored checks; fabrication release HOLD",
+  "native_run": "https://github.com/RV-crtl/OpenRAM/actions/runs/49144055929",
+  "board_sha256": "a40d4d579b158caa17c2420500abb37cd0c7f6c7984808273350ec046eae596e"
 }
