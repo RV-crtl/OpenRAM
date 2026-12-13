@@ -1,0 +1,84 @@
+{
+  "status": "ENGINEERING HOLD; no fabrication or component purchase",
+  "board_commit": "6a9a29bee5be23fc12ceb807df668de33ccf3159",
+  "native_run": "https://github.com/RV-crtl/OpenRAM/actions/runs/49145488246",
+  "base": "R26",
+  "candidate_locations": 2623,
+  "signal_vias": 728,
+  "total_vias": 1158,
+  "prior_stitching_vias": 12,
+  "optimized_stitching_vias": 12,
+  "coordinates_mm": [
+    [
+      96.99,
+      49.97
+    ],
+    [
+      81.99,
+      50.66
+    ],
+    [
+      117.66,
+      28.95
+    ],
+    [
+      125.78,
+      31.26
+    ],
+    [
+      139.8,
+      29.6
+    ],
+    [
+      111.56,
+      27.5
+    ],
+    [
+      133.97,
+      31.49
+    ],
+    [
+      75.69,
+      50.57
+    ],
+    [
+      92.02,
+      42.04
+    ],
+    [
+      34.65,
+      50.74
+    ],
+    [
+      74.35,
+      36.68
+    ],
+    [
+      147.93,
+      50.74
+    ]
+  ],
+  "before": {
+    "max_mm": 6.488961816808598,
+    "p95_mm": 3.5442269820089094,
+    "mean_mm": 1.8858849810576592,
+    "over3": 121,
+    "over5": 4,
+    "objective": 2369.877380014473
+  },
+  "after": {
+    "max_mm": 5.810736179351807,
+    "p95_mm": 3.498207278021131,
+    "mean_mm": 1.8698292735647484,
+    "over3": 114,
+    "over5": 3,
+    "objective": 1727.8078872694068
+  },
+  "method": "Four initializations, greedy and coordinate descent on discrete legal locations; squared excess distance above 2.5, 4.2 and 5 mm weighted 1, 20, 100 plus 40 times squared worst distance. No additional holes; distances geometry only. 1.2 mm minimum spacing between new via placements. No signal track modifications.",
+  "timing_search": {
+    "eligible_leaf_branches": 34,
+    "checked_simple_shortcuts": 186,
+    "accepted": 0,
+    "reason": "clearance/geometry screen; A6 U7 singled out for future coordinated multi-net rerouting. Endpoint-graph timing model has eight unresolved paths for A0/ODT0, so no full timing qualification or change to R26 signal routes."
+  }
+}
