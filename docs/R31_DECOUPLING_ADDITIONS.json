@@ -1,0 +1,390 @@
+{
+  "status": "HOLD; native verification and PDN required",
+  "baseline": "b89bceb3709f614003346d9daed801088f4471e8",
+  "method": "Back-side capacitors, matched existing rail and GND through vias, no new holes, geometric screen 0.15 mm clearance, 0.2 mm traces. Placement near opposite VPP ball B1; count closure only, full loop impedance and assembly envelope unqualified.",
+  "VPP_count_before": 9,
+  "VPP_count_after": 17,
+  "VDD_bulk_before": 3,
+  "VDD_bulk_after": 3,
+  "added": [
+    {
+      "ref": "C77",
+      "chip": "U1",
+      "rail": "VPP",
+      "center": [
+        32.4,
+        44.9
+      ],
+      "power_via": [
+        31.6,
+        45.5
+      ],
+      "ground_via": [
+        31.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          32.4,
+          45.4
+        ],
+        [
+          32.3,
+          45.5
+        ],
+        [
+          31.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          32.4,
+          44.4
+        ],
+        [
+          31.9,
+          43.9
+        ],
+        [
+          31.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373073,
+      "ground_length_mm": 1.0071067811865446
+    },
+    {
+      "ref": "C78",
+      "chip": "U2",
+      "rail": "VPP",
+      "center": [
+        45.4,
+        44.9
+      ],
+      "power_via": [
+        44.6,
+        45.5
+      ],
+      "ground_via": [
+        44.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          45.4,
+          45.4
+        ],
+        [
+          45.3,
+          45.5
+        ],
+        [
+          44.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          45.4,
+          44.4
+        ],
+        [
+          44.9,
+          43.9
+        ],
+        [
+          44.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373073,
+      "ground_length_mm": 1.0071067811865446
+    },
+    {
+      "ref": "C79",
+      "chip": "U3",
+      "rail": "VPP",
+      "center": [
+        58.4,
+        44.9
+      ],
+      "power_via": [
+        57.6,
+        45.5
+      ],
+      "ground_via": [
+        57.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          58.4,
+          45.4
+        ],
+        [
+          58.3,
+          45.5
+        ],
+        [
+          57.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          58.4,
+          44.4
+        ],
+        [
+          57.9,
+          43.9
+        ],
+        [
+          57.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373073,
+      "ground_length_mm": 1.0071067811865446
+    },
+    {
+      "ref": "C80",
+      "chip": "U4",
+      "rail": "VPP",
+      "center": [
+        71.4,
+        44.9
+      ],
+      "power_via": [
+        70.6,
+        45.5
+      ],
+      "ground_via": [
+        70.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          71.4,
+          45.4
+        ],
+        [
+          71.3,
+          45.5
+        ],
+        [
+          70.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          71.4,
+          44.4
+        ],
+        [
+          70.9,
+          43.9
+        ],
+        [
+          70.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373194,
+      "ground_length_mm": 1.0071067811865588
+    },
+    {
+      "ref": "C81",
+      "chip": "U5",
+      "rail": "VPP",
+      "center": [
+        110.4,
+        44.5
+      ],
+      "power_via": [
+        109.6,
+        45.5
+      ],
+      "ground_via": [
+        109.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          110.4,
+          45
+        ],
+        [
+          110.1,
+          45
+        ],
+        [
+          109.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          110.4,
+          44
+        ],
+        [
+          110.3,
+          43.9
+        ],
+        [
+          109.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 1.0071067811865588,
+      "ground_length_mm": 0.8414213562373194
+    },
+    {
+      "ref": "C82",
+      "chip": "U6",
+      "rail": "VPP",
+      "center": [
+        123.4,
+        44.9
+      ],
+      "power_via": [
+        122.6,
+        45.5
+      ],
+      "ground_via": [
+        122.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          123.4,
+          45.4
+        ],
+        [
+          123.3,
+          45.5
+        ],
+        [
+          122.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          123.4,
+          44.4
+        ],
+        [
+          122.9,
+          43.9
+        ],
+        [
+          122.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373194,
+      "ground_length_mm": 1.0071067811865588
+    },
+    {
+      "ref": "C83",
+      "chip": "U7",
+      "rail": "VPP",
+      "center": [
+        136.4,
+        44.9
+      ],
+      "power_via": [
+        135.6,
+        45.5
+      ],
+      "ground_via": [
+        135.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          136.4,
+          45.4
+        ],
+        [
+          136.3,
+          45.5
+        ],
+        [
+          135.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          136.4,
+          44.4
+        ],
+        [
+          135.9,
+          43.9
+        ],
+        [
+          135.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373235,
+      "ground_length_mm": 1.0071067811865588
+    },
+    {
+      "ref": "C84",
+      "chip": "U8",
+      "rail": "VPP",
+      "center": [
+        149.4,
+        44.9
+      ],
+      "power_via": [
+        148.6,
+        45.5
+      ],
+      "ground_via": [
+        148.6,
+        43.9
+      ],
+      "power_path": [
+        [
+          149.4,
+          45.4
+        ],
+        [
+          149.3,
+          45.5
+        ],
+        [
+          148.6,
+          45.5
+        ]
+      ],
+      "ground_path": [
+        [
+          149.4,
+          44.4
+        ],
+        [
+          148.9,
+          43.9
+        ],
+        [
+          148.6,
+          43.9
+        ]
+      ],
+      "power_length_mm": 0.8414213562373235,
+      "ground_length_mm": 1.0071067811865588
+    }
+  ],
+  "failed": [
+    "bulk"
+  ]
+}

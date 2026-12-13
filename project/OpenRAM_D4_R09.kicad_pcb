@@ -83667,4 +83667,765 @@
 	(segment (start 41.6 46.30895) (end 41.6 46.80895) (width 0.12) (layer "In5.Cu") (net "/DQ11_IC") (uuid "30000000-0000-4000-8000-000000000024"))
 	(segment (start 41.6 46.80895) (end 41 47.40895) (width 0.12) (layer "In5.Cu") (net "/DQ11_IC") (uuid "30000000-0000-4000-8000-000000000025"))
 	(segment (start 41 47.40895) (end 41 48.0179) (width 0.12) (layer "In5.Cu") (net "/DQ11_IC") (uuid "30000000-0000-4000-8000-000000000026"))
+
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000002")
+		(at 32.4 44.9)
+		(property "Reference" "C77"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000003")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000004")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000005")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000006")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000001")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000007")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000008")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000009")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000010")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 32.4 45.4) (end 32.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000017"))
+	(segment (start 32.3 45.5) (end 31.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000018"))
+	(segment (start 32.4 44.4) (end 31.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000019"))
+	(segment (start 31.9 43.9) (end 31.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000020"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000022")
+		(at 45.4 44.9)
+		(property "Reference" "C78"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000023")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000024")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000025")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000026")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000021")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000027")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000028")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000029")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000030")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 45.4 45.4) (end 45.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000037"))
+	(segment (start 45.3 45.5) (end 44.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000038"))
+	(segment (start 45.4 44.4) (end 44.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000039"))
+	(segment (start 44.9 43.9) (end 44.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000040"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000042")
+		(at 58.4 44.9)
+		(property "Reference" "C79"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000043")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000044")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000045")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000046")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000041")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000047")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000048")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000049")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000050")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 58.4 45.4) (end 58.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000057"))
+	(segment (start 58.3 45.5) (end 57.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000058"))
+	(segment (start 58.4 44.4) (end 57.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000059"))
+	(segment (start 57.9 43.9) (end 57.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000060"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000062")
+		(at 71.4 44.9)
+		(property "Reference" "C80"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000063")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000064")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000065")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000066")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000061")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000067")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000068")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000069")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000070")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 71.4 45.4) (end 71.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000077"))
+	(segment (start 71.3 45.5) (end 70.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000078"))
+	(segment (start 71.4 44.4) (end 70.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000079"))
+	(segment (start 70.9 43.9) (end 70.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000080"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000082")
+		(at 110.4 44.5)
+		(property "Reference" "C81"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000083")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000084")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000085")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000086")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000081")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000087")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000088")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000089")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000090")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 110.4 45) (end 110.1 45) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000097"))
+	(segment (start 110.1 45) (end 109.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000098"))
+	(segment (start 110.4 44) (end 110.3 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000099"))
+	(segment (start 110.3 43.9) (end 109.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000100"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000102")
+		(at 123.4 44.9)
+		(property "Reference" "C82"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000103")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000104")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000105")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000106")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000101")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000107")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000108")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000109")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000110")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 123.4 45.4) (end 123.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000117"))
+	(segment (start 123.3 45.5) (end 122.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000118"))
+	(segment (start 123.4 44.4) (end 122.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000119"))
+	(segment (start 122.9 43.9) (end 122.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000120"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000122")
+		(at 136.4 44.9)
+		(property "Reference" "C83"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000123")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000124")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000125")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000126")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000121")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000127")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000128")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000129")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000130")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 136.4 45.4) (end 136.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000137"))
+	(segment (start 136.3 45.5) (end 135.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000138"))
+	(segment (start 136.4 44.4) (end 135.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000139"))
+	(segment (start 135.9 43.9) (end 135.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000140"))
+	(footprint "OpenRAM:C0402V"
+		(layer "B.Cu")
+		(uuid "31010000-0000-4000-8000-000000000142")
+		(at 149.4 44.9)
+		(property "Reference" "C84"
+			(at 0 -1.1 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000143")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000144")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000145")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "31010000-0000-4000-8000-000000000146")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/31010000-0000-4000-8000-000000000141")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.425 -0.925)
+			(end 0.425 0.925)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "31010000-0000-4000-8000-000000000147")
+		)
+		(fp_rect
+			(start -0.25 -0.5)
+			(end 0.25 0.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31010000-0000-4000-8000-000000000148")
+		)
+		(pad "1" smd rect
+			(at 0 0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/VPP")
+			(uuid "31010000-0000-4000-8000-000000000149")
+		)
+		(pad "2" smd rect
+			(at 0 -0.5)
+			(size 0.55 0.55)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "/GND")
+			(uuid "31010000-0000-4000-8000-000000000150")
+		)
+		(embedded_fonts no)
+	)
+	(segment (start 149.4 45.4) (end 149.3 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000157"))
+	(segment (start 149.3 45.5) (end 148.6 45.5) (width 0.2) (layer "B.Cu") (net "/VPP") (uuid "31010000-0000-4000-8000-000000000158"))
+	(segment (start 149.4 44.4) (end 148.9 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000159"))
+	(segment (start 148.9 43.9) (end 148.6 43.9) (width 0.2) (layer "B.Cu") (net "/GND") (uuid "31010000-0000-4000-8000-000000000160"))
 )
