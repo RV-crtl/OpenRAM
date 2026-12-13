@@ -1,0 +1,86 @@
+name: Isolated R13 route reconstruction
+on:
+  push:
+    branches: [r13-fanout-first]
+    paths: ['.github/workflows/r13-routing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experimental-route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export baseline to Specctra
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidate reports
+          cp -a project/. candidate/
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          docker pull "$image"
+          cat > candidate/export.py <<'PY'
+          import pcbnew
+          b=pcbnew.LoadBoard('/work/candidate/OpenRAM_D4_R09.kicad_pcb')
+          assert len(list(b.GetTracks())) == 1168
+          for track in b.GetTracks(): track.SetLocked(True)
+          assert pcbnew.SaveBoard('/work/candidate/OpenRAM_D4_R09.kicad_pcb',b)
+          assert pcbnew.ExportSpecctraDSN(b,'/work/candidate/input.dsn')
+          PY
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -v "$PWD:/work" -w /work --entrypoint python3 "$image" candidate/export.py
+          test -s candidate/input.dsn
+      - name: Pinned offline router experiment
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 https://github.com/freerouting/freerouting/releases/download/v2.6.0/freerouting-cli-2.6.0-linux-x64.tar.gz -o /tmp/router.tgz
+          echo 'dafccebde17577c6752e755eaba40504a6b37df03842b57be8b1bc9d17132445  /tmp/router.tgz' | sha256sum -c -
+          mkdir -p /tmp/router
+          tar -xzf /tmp/router.tgz -C /tmp/router
+          bin=$(find /tmp/router -type f -name freerouting-cli | head -1)
+          test -n "$bin"
+          export FREEROUTING__FEATURE_FLAGS__OFFLINE_MODE=true
+          export FREEROUTING__USAGE_AND_DIAGNOSTIC_DATA__BASIC_TELEMETRY=false
+          timeout 240 "$bin" -de "$PWD/candidate/input.dsn" -do "$PWD/candidate/output.ses" --feature_flags.offline_mode=true --router.layers.routable=true,false,true,false,true,true,false,true --router.autorouter.max_passes=6 --cli.progress_format=ndjson 2>&1 | tee reports/router.log
+          test -s candidate/output.ses
+      - name: Import and native checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
+          cat > candidate/import.py <<'PY'
+          import pcbnew
+          p='/work/candidate/OpenRAM_D4_R09.kicad_pcb'
+          b=pcbnew.LoadBoard(p)
+          assert pcbnew.ImportSpecctraSES(b,'/work/candidate/output.ses')
+          assert pcbnew.SaveBoard(p,b)
+          PY
+          opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -v "$PWD:/work" -w /work)
+          docker run "${opts[@]}" --entrypoint python3 "$image" candidate/import.py
+          cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
+          set +e
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json candidate/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1
+          cat reports/drc.log
+          set -e
+          python tools/mechanical_audit.py candidate/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
+          python tools/pinmap_audit.py candidate/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
+          python - <<'PY'
+          import json
+          d=json.load(open('reports/drc.json'))
+          counts={k:len(d[k]) for k in ['unconnected_items','violations','schematic_parity']}
+          print(counts)
+          assert not any(counts.values()),'Candidate fails native DRC/connectivity/parity'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R13-experimental-not-for-fabrication
+          path: |
+            reports/
+            candidate/*.kicad_pcb
+            candidate/*.dsn
+            candidate/*.ses
+          if-no-files-found: warn
