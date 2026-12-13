@@ -1,0 +1,82 @@
+{
+  "nominal_geometry_pass": true,
+  "mechanical_certified": false,
+  "checks": {
+    "length": true,
+    "height": true,
+    "thickness": true,
+    "key_center": true,
+    "key_width": true,
+    "key_depth": true,
+    "latch_recesses": true,
+    "J1_origin": true,
+    "contact_count": true,
+    "pitch": true,
+    "contact_width": true,
+    "side_alignment": true,
+    "contact_layers": true,
+    "contact_end_centers": true,
+    "contact_top_datum": true,
+    "via_free_contact_band": true
+  },
+  "measurements": {
+    "length": 133.35,
+    "height": 31.25,
+    "thickness": 1.4,
+    "key_center": 72.25,
+    "key_width": 1.5,
+    "key_depth": 3.85,
+    "latch_recesses": [
+      [
+        2.1,
+        8.0,
+        11.0
+      ],
+      [
+        2.1,
+        14.6,
+        17.6
+      ],
+      [
+        2.1,
+        8.0,
+        11.0
+      ],
+      [
+        2.1,
+        14.6,
+        17.6
+      ]
+    ],
+    "J1_origin": [
+      20.0,
+      25.0
+    ],
+    "contact_count": 288,
+    "pitch": {
+      "ordinary_pitch_mm": 0.85,
+      "key_gap_mm": 5.95
+    },
+    "contact_width": [
+      0.6
+    ],
+    "side_alignment": 144,
+    "contact_layers": "F.Cu/B.Cu without paste",
+    "contact_end_centers": [
+      3.35,
+      3.35
+    ],
+    "contact_top_datum": [
+      2.599995,
+      2.600005
+    ],
+    "via_free_contact_band": []
+  },
+  "errors": [],
+  "remaining": [
+    "full MO-309 tolerance and edge profile review",
+    "hard gold plating and bevel signoff",
+    "assembly height and socket/latch test",
+    "electrical pinout and native DRC"
+  ]
+}

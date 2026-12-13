@@ -1,0 +1,9 @@
+{
+  "source": "Micron MTA8ATF1G64AZ Rev G March 2021, Table 4 and Figure 4",
+  "url": "https://datasheet.ersaelectronics.com/static/datasheets/micron-technology/mta8atf1g64az-3g2j1.pdf",
+  "checked": 288,
+  "matched": 288,
+  "mismatches": [],
+  "pass": true,
+  "qualification": "Edge net names only; not device ballout, electrical topology, orientation, physical mating or SI certification."
+}

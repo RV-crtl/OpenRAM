@@ -1,0 +1,25 @@
+{
+  "audit": [
+    {
+      "target": "J1:\"98\"",
+      "target_uuid": "7594c4ff-10fa-42b0-a77e-a3680b2ff6e6",
+      "net": "/GND",
+      "via": [
+        111.05,
+        53.3
+      ],
+      "removed_tracks": [
+        "76eb6a8a-44ed-40c0-beb5-919e93f213f8",
+        "41f41bd7-6762-58ee-89e9-2473b2462f9a"
+      ],
+      "replacement_tracks": 9,
+      "added_tracks": 10,
+      "added_vias": 1,
+      "detour_extra_mm": 0.5508600918437594
+    }
+  ],
+  "removed_tracks": 2,
+  "added_tracks": 10,
+  "added_vias": 1,
+  "native_verified": false
+}

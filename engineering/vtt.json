@@ -1,0 +1,22 @@
+{
+  "old_via": [
+    88.6,
+    54.6
+  ],
+  "new_via": [
+    88.0,
+    53.15
+  ],
+  "old_via_uuid": "f7b38e59-cc8b-4afe-a7fe-e2a0e34648a9",
+  "new_via_uuid": "94e63145-7692-51e8-b605-ae3e12158648",
+  "removed": [
+    "0ea0c319-68d8-45de-8c72-54f38b4eb166",
+    "ea930a9b-73ac-4216-9dd6-a06cdc9625bc",
+    "f7b38e59-cc8b-4afe-a7fe-e2a0e34648a9"
+  ],
+  "new_segments": 2,
+  "connectivity_splits": 0,
+  "native_verified": false,
+  "new_track_total_mm": 2.9000000000000057,
+  "minimum_modeled_new_clearance": 0.13999999999999346
+}

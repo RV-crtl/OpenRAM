@@ -1,0 +1,40 @@
+{
+  "audit": [
+    {
+      "target": "J1:\"239\"",
+      "target_uuid": "2a344d99-e769-4c7d-aa74-92e3052bf2ba",
+      "net": "/GND",
+      "via": [
+        108.45,
+        53.3
+      ],
+      "removed_tracks": [
+        "77ce4863-97f2-4edf-ba10-d17e0c34a6f9"
+      ],
+      "replacement_tracks": 5,
+      "added_tracks": 6,
+      "added_vias": 1,
+      "detour_extra_mm": 0.20710678118654613
+    },
+    {
+      "target": "J1:\"241\"",
+      "target_uuid": "ace2faa7-a903-455a-ae24-bf99b7690d56",
+      "net": "/GND",
+      "via": [
+        110.15,
+        53.1
+      ],
+      "removed_tracks": [
+        "89dfc49a-7ab2-4550-b982-9e9c008df1d3"
+      ],
+      "replacement_tracks": 4,
+      "added_tracks": 5,
+      "added_vias": 1,
+      "detour_extra_mm": 0.35355339059327373
+    }
+  ],
+  "removed_tracks": 2,
+  "added_tracks": 11,
+  "added_vias": 2,
+  "native_verified": false
+}

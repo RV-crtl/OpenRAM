@@ -1,0 +1,56 @@
+{
+  "pinmap": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "stackup_impedance": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "timing_si": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "power_integrity": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "mechanical_dfm": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "spd": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "ignored_checks_review": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "bom_availability": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  },
+  "prototype_qualification": {
+    "approved": false,
+    "path": "",
+    "sha256": "",
+    "board_sha256": ""
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "net": "/A7",
+    "a": "e43160e3-11d9-4ec0-97bf-2c50a5f4f3c7",
+    "b": "0de8dcb1-8389-4240-b43d-41ee25edb00e",
+    "result": "unresolved",
+    "reason": "no path"
+  },
+  {
+    "net": "/BG1",
+    "a": "cf5d62ee-3d84-4164-95a4-5269d9047396",
+    "b": "901bd39f-60a2-4dca-84a2-24aa54acb3ad",
+    "result": "unresolved",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS4_N_IC",
+    "a": "37516bef-2c8f-4a10-9a66-c1df374eebdf",
+    "b": "c2df6ed0-32ea-4b16-9e31-b18361ce701b",
+    "result": "unresolved",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS5_N_IC",
+    "a": "aff44957-f4b0-4910-bb31-d18b937a92c5",
+    "b": "96d6e997-d3df-464e-807c-538cce3bdfb0",
+    "result": "unresolved",
+    "reason": "no path"
+  },
+  {
+    "net": "/VPP",
+    "a": "53e255c7-ccb7-4bca-b32f-e446dafb6f3f",
+    "b": "02841a7a-ac8d-4dcc-8b06-3d946e88dad8",
+    "result": "unresolved",
+    "reason": "no path"
+  },
+  {
+    "net": "/A5",
+    "a": "65ae003e-4f31-4854-b428-c3ef39f145cf",
+    "b": "580c4258-363f-4655-ba21-fe1adc11b72a",
+    "result": "unresolved",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS6_P_IC",
+    "a": "141ebc77-3cfb-4747-89a0-03efc5d70e8f",
+    "b": "c24c20c4-b745-4e31-8342-e9a5a656433a",
+    "result": "unresolved",
+    "reason": "no path"
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "net": "/A8",
+  "before": 7,
+  "after": 6,
+  "preserved_old_pad_groups": true,
+  "removed": 102,
+  "added": 133,
+  "log": [
+    {
+      "result": "join",
+      "a": "95e21085-6f18-4ecb-b0ee-89e6e16db75a",
+      "b": "204372e3-fb92-46dd-8a61-111c2dfe14e7"
+    },
+    {
+      "result": "join",
+      "a": "204372e3-fb92-46dd-8a61-111c2dfe14e7",
+      "b": "c1b8d445-ec07-40ee-a67b-5e4ad953d476"
+    },
+    {
+      "result": "join",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "e49e4bab-c690-4dd0-843b-15aebe749877"
+    },
+    {
+      "result": "blocked",
+      "a": "204372e3-fb92-46dd-8a61-111c2dfe14e7",
+      "b": "e29f4213-73ef-41be-8508-af176ec1fdff",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "248aec00-07f7-4c25-94f1-aeab7b66627c",
+      "b": "e29f4213-73ef-41be-8508-af176ec1fdff",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "b746d6b1-6f5d-4425-ba2b-602df232772d",
+      "b": "e8a12b51-ccd2-42cd-abcb-3cc979c9a94d",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "b746d6b1-6f5d-4425-ba2b-602df232772d",
+      "b": "66e834ec-e587-4176-8ac7-2ea3ce9e6a5a",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "e8a12b51-ccd2-42cd-abcb-3cc979c9a94d",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "204372e3-fb92-46dd-8a61-111c2dfe14e7",
+      "b": "248aec00-07f7-4c25-94f1-aeab7b66627c",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "e8a12b51-ccd2-42cd-abcb-3cc979c9a94d",
+      "b": "66e834ec-e587-4176-8ac7-2ea3ce9e6a5a",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "b746d6b1-6f5d-4425-ba2b-602df232772d",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "248aec00-07f7-4c25-94f1-aeab7b66627c",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "66e834ec-e587-4176-8ac7-2ea3ce9e6a5a",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "e29f4213-73ef-41be-8508-af176ec1fdff",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "248aec00-07f7-4c25-94f1-aeab7b66627c",
+      "b": "e8a12b51-ccd2-42cd-abcb-3cc979c9a94d",
+      "why": "no path"
+    },
+    {
+      "result": "join",
+      "a": "44179a79-ad09-4d26-ae26-b3cc1b5fbcd3",
+      "b": "204372e3-fb92-46dd-8a61-111c2dfe14e7"
+    },
+    {
+      "result": "blocked",
+      "a": "204372e3-fb92-46dd-8a61-111c2dfe14e7",
+      "b": "e8a12b51-ccd2-42cd-abcb-3cc979c9a94d",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "204372e3-fb92-46dd-8a61-111c2dfe14e7",
+      "b": "b746d6b1-6f5d-4425-ba2b-602df232772d",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "204372e3-fb92-46dd-8a61-111c2dfe14e7",
+      "b": "66e834ec-e587-4176-8ac7-2ea3ce9e6a5a",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "b746d6b1-6f5d-4425-ba2b-602df232772d",
+      "b": "248aec00-07f7-4c25-94f1-aeab7b66627c",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "e29f4213-73ef-41be-8508-af176ec1fdff",
+      "b": "e8a12b51-ccd2-42cd-abcb-3cc979c9a94d",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "248aec00-07f7-4c25-94f1-aeab7b66627c",
+      "b": "66e834ec-e587-4176-8ac7-2ea3ce9e6a5a",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "b746d6b1-6f5d-4425-ba2b-602df232772d",
+      "b": "e29f4213-73ef-41be-8508-af176ec1fdff",
+      "why": "no path"
+    },
+    {
+      "result": "blocked",
+      "a": "e29f4213-73ef-41be-8508-af176ec1fdff",
+      "b": "66e834ec-e587-4176-8ac7-2ea3ce9e6a5a",
+      "why": "no path"
+    }
+  ]
+}

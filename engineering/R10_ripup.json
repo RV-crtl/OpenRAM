@@ -1,0 +1,43 @@
+{
+  "audit": [
+    {
+      "target": "U5:\"C7\"",
+      "target_uuid": "6ead5ee2-3048-48da-96e8-82490c5a519b",
+      "net": "/VDD",
+      "via": [
+        104.7,
+        44.55
+      ],
+      "removed_tracks": [
+        "97ead812-6e50-4419-98d0-4a1235bb7949",
+        "31fa75f9-c2b2-4615-a022-c6eebfb10a22",
+        "5bbe1372-0a9e-4fd1-9548-8cfa8aad5ab5"
+      ],
+      "replacement_tracks": 13,
+      "added_tracks": 14,
+      "added_vias": 1,
+      "detour_extra_mm": 0.9142136500826545
+    },
+    {
+      "target": "U6:\"C7\"",
+      "target_uuid": "390c3a0c-bda2-434d-9a6b-27f1f0089a49",
+      "net": "/VDD",
+      "via": [
+        117.75,
+        44.7
+      ],
+      "removed_tracks": [
+        "9be71627-2629-435f-b888-acd185e3d4d2",
+        "e86bf9c4-1ef7-4f3b-995a-0a0c2f1d0308"
+      ],
+      "replacement_tracks": 7,
+      "added_tracks": 8,
+      "added_vias": 1,
+      "detour_extra_mm": 0.9072170205653336
+    }
+  ],
+  "removed_tracks": 5,
+  "added_tracks": 22,
+  "added_vias": 2,
+  "native_verified": false
+}

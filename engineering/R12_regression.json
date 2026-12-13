@@ -1,0 +1,40 @@
+{
+  "baseline_sha256": "e19c3b8f79c9352301da3bdee180d8ec1cb88cf8330c8a4e936f84d1e26568ae",
+  "candidate_sha256": "146410b8186622f60a860b560b694296deaf7f996d9080110ed25a62893f3567",
+  "counts_before": {
+    "pad": 1333,
+    "track": 10581,
+    "via": 1057
+  },
+  "counts_after": {
+    "pad": 1333,
+    "track": 10736,
+    "via": 1071
+  },
+  "new_objects": 183,
+  "removed_objects": 14,
+  "pads_checked": 1333,
+  "old_pad_components_split": 0,
+  "new_clearance_violations": 0,
+  "min_new_clearance_mm": 0.1249999999999929,
+  "min_new_hole_edge_spacing_mm": 0.32974050251042636,
+  "min_new_edge_clearance_mm": 0.32137097136515036,
+  "net_pad_component_changes": {
+    "/GND": [
+      204,
+      203
+    ],
+    "/PARITY": [
+      9,
+      6
+    ],
+    "/A12_BC_N": [
+      2,
+      1
+    ]
+  },
+  "pad_component_reduction": 5,
+  "sum_trace_length_mm_before": 7977.347584222222,
+  "sum_trace_length_mm_after": 8136.840119200505,
+  "limitation": "Native KiCad refill, exact clearance, timing and signal integrity not run; power plane connectivity provisional."
+}

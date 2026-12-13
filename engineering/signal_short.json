@@ -1,0 +1,191 @@
+[
+  {
+    "net": "/DQS4_N_IC",
+    "from": "c2df6ed0-32ea-4b16-9e31-b18361ce701b",
+    "to": "37516bef-2c8f-4a10-9a66-c1df374eebdf",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS5_N_IC",
+    "from": "96d6e997-d3df-464e-807c-538cce3bdfb0",
+    "to": "aff44957-f4b0-4910-bb31-d18b937a92c5",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/VPP",
+    "from": "05e4c120-d7aa-4b89-aaef-c0c1e115e0f0",
+    "to": "02841a7a-ac8d-4dcc-8b06-3d946e88dad8",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS6_P_IC",
+    "from": "c24c20c4-b745-4e31-8342-e9a5a656433a",
+    "to": "141ebc77-3cfb-4747-89a0-03efc5d70e8f",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS1_P_IC",
+    "from": "9333d97e-8acb-48d8-bd8d-a6f0b306d729",
+    "to": "26186f65-5be7-4abd-b9d7-c22f06745c66",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/VREFCA",
+    "from": "01624518-17dd-4713-8c60-4f671e3ea60e",
+    "to": "6c01b3bf-8315-41e0-904b-591f1d69df74",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS0_P_IC",
+    "from": "5a46fade-3452-40e7-b268-d735eee06613",
+    "to": "8ea2fe24-d143-432c-8ed5-32b52dfb2b31",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS4_P_IC",
+    "from": "4706c728-846d-41cd-b2b0-51de5c82de90",
+    "to": "ce1ba732-4b9a-459f-8ae7-ef3d44c0a7e6",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS5_P_IC",
+    "from": "099f818c-2aa3-423b-89d1-32c9e5fbdcb0",
+    "to": "e58dca07-b6ef-45f0-b712-1a4185085617",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/VREFCA",
+    "from": "01624518-17dd-4713-8c60-4f671e3ea60e",
+    "to": "69019dc8-c125-424f-883a-4c6cbc75f999",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ63",
+    "from": "037f56ba-fbec-48c5-a504-9719aad30a51",
+    "to": "d18b4c49-91fa-4516-b0e4-d5b610b15efd",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DM1_N",
+    "from": "2c00c90c-9468-43fb-9607-82fd9723cb41",
+    "to": "7e643919-6e80-442f-be65-9f02b5fd52b6",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ14",
+    "from": "092b03d1-36a5-4c8a-9a9b-643713e19348",
+    "to": "54c476b8-9ff3-47b6-80bb-bf9218d0d7be",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ58",
+    "from": "6e9b64c3-3bdc-4542-9b9c-ec6016797a26",
+    "to": "571f1d12-fe26-44ac-a386-82329d085a07",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ22",
+    "from": "0d83d101-7c29-4dab-b5f2-07f6157de2a7",
+    "to": "3d6dbdd7-75a0-4c37-bdd3-f90956a7afd7",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ25",
+    "from": "fa2d03f4-f3a5-463c-8716-fc6876d80dd6",
+    "to": "a30a2439-9408-43d2-b923-b598cee06848",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ30",
+    "from": "811f2c5c-975e-4179-b23d-0565a1ac541d",
+    "to": "30e80b69-2081-45da-9166-74075377fc16",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DM3_N",
+    "from": "e6221add-e318-4e6e-ae59-d3c2fcc5bdd6",
+    "to": "ba9b8876-5eec-458e-abe8-ab88c3d6cad7",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ43",
+    "from": "1e4625cb-2be4-44b0-8565-01bde031885e",
+    "to": "b68d5df8-900a-470b-a69a-27d3a823f15b",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ26",
+    "from": "7f8bfa72-34ac-4b92-8046-01b66fbce833",
+    "to": "ec138e34-ebf9-4894-b481-40d86e31c5d7",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ56",
+    "from": "c618d348-9f1c-4ef6-b9fc-ea1740321e9f",
+    "to": "754e6302-2651-43e7-b560-59965a49dd41",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS3_N",
+    "from": "fd99dda4-4b28-47f6-8ec7-b2b92982739f",
+    "to": "0e137ecb-5020-42bd-9981-686962acd23b",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQS3_P",
+    "from": "b5e6d67a-3143-485b-b9eb-65038e13803a",
+    "to": "36db0151-570a-4e98-92bf-cba3328e37c6",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ16",
+    "from": "80e84d09-9a51-444e-8ee9-60832455c895",
+    "to": "30a293ed-c3d5-4a94-9d84-e7a44e9aaeea",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/VREFCA",
+    "from": "6c01b3bf-8315-41e0-904b-591f1d69df74",
+    "to": "69019dc8-c125-424f-883a-4c6cbc75f999",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/DQ24",
+    "from": "a9dd9900-7d85-4b60-a2e3-d31145654e8f",
+    "to": "16a436fc-e25d-4488-b128-b2ea00d3aeb2",
+    "result": "blocked",
+    "reason": "no path"
+  },
+  {
+    "net": "/SA1",
+    "from": "1bbf724a-e279-4b5f-bc17-78150e18e4db",
+    "to": "98c2cd12-8d7e-4cb6-9d53-6b5e4891fa59",
+    "result": "blocked",
+    "reason": "no path"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "duplicate_segments": 226,
+  "covered_zero_length_segments": 118,
+  "collinear_merges": 60,
+  "final_segments": 10572
+}

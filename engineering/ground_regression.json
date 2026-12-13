@@ -1,0 +1,28 @@
+{
+  "baseline_sha256": "d0e3890000369a6d30252cffd68f94fe7ccd08f67b2411cf38079d1f84205bfb",
+  "candidate_sha256": "e19c3b8f79c9352301da3bdee180d8ec1cb88cf8330c8a4e936f84d1e26568ae",
+  "counts_before": {
+    "pad": 1333,
+    "track": 10572,
+    "via": 1055
+  },
+  "counts_after": {
+    "pad": 1333,
+    "track": 10581,
+    "via": 1057
+  },
+  "new_objects": 13,
+  "removed_objects": 2,
+  "existing_copper_components_split": 0,
+  "existing_copper_components_lost_entirely": 0,
+  "surviving_objects_checked": 12958,
+  "new_copper_clearance_violations": 0,
+  "minimum_nearby_new_copper_clearance_mm": 0.1431179779982808,
+  "minimum_new_via_hole_edge_spacing_mm": 0.9401754250991299,
+  "minimum_new_copper_edge_clearance_mm": 1.2900012330695814,
+  "total_trace_length_mm_before": 7973.381026458522,
+  "total_trace_length_mm_after": 7977.347584222222,
+  "pad_bearing_components_before_excluding_zones": 723,
+  "pad_bearing_components_after_excluding_zones": 723,
+  "limitations": "Geometry approximation; circular pads polygonized, other pads bounded by rectangles, no zone fill or native KiCad; via contact to plane is not verified."
+}

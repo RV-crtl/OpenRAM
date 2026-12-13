@@ -1,0 +1,24 @@
+{
+  "revision": "R10",
+  "fabrication": "HOLD",
+  "source_basename": "OpenRAM_D4_R09",
+  "source_hashes": {
+    "project/OpenRAM.kicad_sym": "d2c0171dccc0a3a1d9c093750b32839abc54624687ef70abb67918b86371004d",
+    "project/OpenRAM.pretty/C0402V.kicad_mod": "b7f67c20ad61f2cc2c5f33b51d16fb77b72671d230c118ccfc243b7ec681d2a7",
+    "project/OpenRAM.pretty/C0603V.kicad_mod": "79845a843cefb5e3d2e16723d257a1322543b275268444cc5f34ba137bcd518c",
+    "project/OpenRAM.pretty/DFN8.kicad_mod": "1a110fb84382f2283b45fffb09f0e8e282e1365e42e3b71a96d930df4108d051",
+    "project/OpenRAM.pretty/Edge.kicad_mod": "9eba21cf316d52f5f54f95e7685ce6e259b475d45f7e4e7db022a9e2d4934e7f",
+    "project/OpenRAM.pretty/FBGA78.kicad_mod": "2be4275253164138c7bd705cbaaf6159c089278d345ee320ad8ca7d980f1486a",
+    "project/OpenRAM.pretty/R0402V.kicad_mod": "0c13795ac174ef45e7a431481f05180ffabfc218f6c1046512b9a44f250c58d6",
+    "project/OpenRAM.pretty/TP.kicad_mod": "3401a01b144c9e5aff9a2e69e4966c77eb5d56892867e76998b35861166f65f4",
+    "project/OpenRAM_D4_R09.kicad_pcb": "a967da010a4f0dcdfb9a5445a73a86842f3cbdcb20dfbec1f1c902936ed6485e",
+    "project/OpenRAM_D4_R09.kicad_pro": "aa2a41a1e3e21bb1432447d9f53b0691f1be2feea82fc997906ac4e90f98f785",
+    "project/OpenRAM_D4_R09.kicad_sch": "1168fe78f1a88789cb51f02f290c0e4b6eadcc13f8866755635647836ad5115a",
+    "project/fp-lib-table": "273bbf85eb619e9fb0a093644f74378d471a23080ec305a0a72481be02ba8817",
+    "project/sym-lib-table": "8ec6fdb7e00e9ca9a4f8b759ba107dc7e23b2510e27a35bfba744127ec71fa29"
+  },
+  "native_baseline": "R08; R09 and R10 not native-verified",
+  "native_open_baseline": 94,
+  "conditional_open_estimate": 91,
+  "r10_joins": "2 VDD candidate plane accesses; no native proof"
+}
