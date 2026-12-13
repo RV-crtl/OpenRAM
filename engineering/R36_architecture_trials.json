@@ -1,0 +1,52 @@
+{
+  "status": "trial disconnected reconstruction only; not an electrically complete PCB",
+  "parent": "878ee58d2dc3044e6cce39df413800d9afc8ec66",
+  "grid_mm": 0.025,
+  "clearance_mm": 0.12,
+  "freed_shared_backbone_items": 1924,
+  "freed_nets": 29,
+  "geometry_only": true,
+  "load_order": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8"
+  ],
+  "original_intact_A6": "FAILED first segment all five signal layers",
+  "trials": [
+    {
+      "net": "A6",
+      "complete": true,
+      "first_to_last_mm": 127.32954544295052,
+      "lead_to_first_mm": 63.39788969756459,
+      "last_to_termination_mm": 26.44856589
+    },
+    {
+      "net": "CK0_P",
+      "complete": true,
+      "first_to_last_mm": 123.17959594928924,
+      "lead_to_first_mm": 69.80169197313536,
+      "last_to_termination_mm": 53.91959259313186
+    },
+    {
+      "net": "CK0_N",
+      "complete": true,
+      "first_to_last_mm": 121.84660171779826,
+      "lead_to_first_mm": 69.79145527273734,
+      "last_to_termination_mm": 46.3288614482965
+    }
+  ],
+  "worst_clock_total_skew_mm": 1.3432309318890248,
+  "worst_A6_to_average_clock_offset_mm": 6.39868392537177,
+  "same_layer_trial": {
+    "layer": "In2.Cu",
+    "positive_complete": true,
+    "positive_first_to_last_mm": 164.3951406233468,
+    "negative_complete": false
+  },
+  "conclusion": "Single-net reroute on intact board infeasible with current search. Simultaneous rip-up creates reachability but independently routed clocks are not a differential pair, no timing closure. Reposition termination bank toward final DRAM and reserve coupled clock/CA corridors before a full reroute. Do not upload disconnected geometry to release branch."
+}
