@@ -1,0 +1,110 @@
+{
+  "baseline_commit": "4da82b23dfe970c38cb04f126536efca231c21a3",
+  "status": "ENGINEERING HOLD; candidate only; native DRC and extraction required",
+  "method": "Point-to-point DQ/DM only. Same-layer 45-degree shortcuts or isolated trapezoidal extensions, conservative 0.16 mm modeled copper gap, via/pad/edge obstacles. No DQS or CA edits. Delta raw copper not electrical delay. Prior report uses compensated lengths; estimate is not signoff.",
+  "changes": [
+    {
+      "signal": "DQ45",
+      "lane": "U6",
+      "baseline_mm": 23.38331681609937,
+      "strobe_reference_mm": 17.30503417436401,
+      "raw_copper_delta_mm": -0.1333249932038829,
+      "screening_estimate_mm": 23.24999182289549,
+      "layer": "F.Cu",
+      "net": "/DQ45_IC",
+      "removed": [
+        "1dd7cb10-e595-4a0f-9e59-28b180f4af24",
+        "d31ae333-c64d-4209-a5d8-cdf3b774b165"
+      ],
+      "added": 2
+    },
+    {
+      "signal": "DQ15",
+      "lane": "U2",
+      "baseline_mm": 15.554409961220703,
+      "strobe_reference_mm": 20.230356490079195,
+      "raw_copper_delta_mm": 1.1597979746446663,
+      "screening_estimate_mm": 16.714207935865367,
+      "layer": "In2.Cu",
+      "net": "/DQ15_IC",
+      "removed": [
+        "2e2c09ca-7da5-4c9e-b651-0db4e92130ff"
+      ],
+      "added": 5
+    },
+    {
+      "signal": "DQ30",
+      "lane": "U4",
+      "baseline_mm": 23.187202677378988,
+      "strobe_reference_mm": 25.00621041763,
+      "raw_copper_delta_mm": 0.6627416997969523,
+      "screening_estimate_mm": 23.84994437717594,
+      "layer": "In5.Cu",
+      "net": "/DQ30",
+      "removed": [
+        "8d143f60-620c-478b-9a1c-6e59a4b49e77"
+      ],
+      "added": 5
+    },
+    {
+      "signal": "DQ44",
+      "lane": "U6",
+      "baseline_mm": 18.843825132621166,
+      "strobe_reference_mm": 17.30503417436401,
+      "raw_copper_delta_mm": -0.12242936546402494,
+      "screening_estimate_mm": 18.72139576715714,
+      "layer": "F.Cu",
+      "net": "/DQ44",
+      "removed": [
+        "1858fdf2-ce54-48b8-a193-4df99b74b2c4",
+        "9e877117-65f4-488a-8a4d-7a04f3b3f4c6"
+      ],
+      "added": 2
+    },
+    {
+      "signal": "DQ8",
+      "lane": "U2",
+      "baseline_mm": 18.69901662408194,
+      "strobe_reference_mm": 20.230356490079195,
+      "raw_copper_delta_mm": 0.49705627484771414,
+      "screening_estimate_mm": 19.196072898929653,
+      "layer": "In2.Cu",
+      "net": "/DQ8",
+      "removed": [
+        "9bf9f6f1-fde2-4fa3-a498-2fd8465cc735"
+      ],
+      "added": 5
+    },
+    {
+      "signal": "DQ19",
+      "lane": "U3",
+      "baseline_mm": 19.638286082753876,
+      "strobe_reference_mm": 18.281775336053734,
+      "raw_copper_delta_mm": -0.2315613787939148,
+      "screening_estimate_mm": 19.40672470395996,
+      "layer": "F.Cu",
+      "net": "/DQ19_IC",
+      "removed": [
+        "127199c1-2992-4093-8902-fd4498670e2a",
+        "53383a99-1717-475a-bd21-736f4ce66bc1"
+      ],
+      "added": 2
+    },
+    {
+      "signal": "DQ11",
+      "lane": "U2",
+      "baseline_mm": 19.087220064303864,
+      "strobe_reference_mm": 20.230356490079195,
+      "raw_copper_delta_mm": 0.49705627484771414,
+      "screening_estimate_mm": 19.58427633915158,
+      "layer": "In5.Cu",
+      "net": "/DQ11_IC",
+      "removed": [
+        "69de76c7-a10a-4d71-b6ee-c339e06985d4"
+      ],
+      "added": 5
+    }
+  ],
+  "removed_segments": 10,
+  "added_segments": 26
+}
