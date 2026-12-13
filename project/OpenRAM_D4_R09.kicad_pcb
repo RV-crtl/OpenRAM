@@ -71882,14 +71882,7 @@
 		(net "/A4")
 		(uuid "14f6a066-72ea-401e-8812-8c8bc0b3a4be")
 	)
-	(segment
-		(start 67.5287 37.7381)
-		(end 67.5287 36.5111)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/A4")
-		(uuid "19f8182a-6b70-47ee-b30d-eaf63cbd6bce")
-	)
+
 	(segment
 		(start 134.7461 35.887)
 		(end 134.349 35.887)
@@ -71938,14 +71931,7 @@
 		(net "/A4")
 		(uuid "4116984e-ee44-4551-9e37-57f554b418d3")
 	)
-	(segment
-		(start 67.5287 36.5111)
-		(end 69.4351 34.6047)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/A4")
-		(uuid "4d5fd3b7-fea6-4413-8438-3cbe92218e93")
-	)
+
 	(segment
 		(start 70.7534 40.3018)
 		(end 76.8688 46.4172)
@@ -71978,14 +71964,7 @@
 		(net "/A4")
 		(uuid "66f68617-2273-4575-8070-8e30e092a7ce")
 	)
-	(segment
-		(start 70.5156 34.6047)
-		(end 71.4684 33.6519)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/A4")
-		(uuid "6b6fa8d7-9f53-4cb1-9551-d8286749e67a")
-	)
+
 	(segment
 		(start 110.1325 33.6519)
 		(end 108.5608 33.6519)
@@ -72002,14 +71981,7 @@
 		(net "/A4")
 		(uuid "70ec502c-2c5d-4318-a273-1dcb8d11710a")
 	)
-	(segment
-		(start 66.8314 38.4354)
-		(end 67.5287 37.7381)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/A4")
-		(uuid "7c658f51-a84b-4f4d-8918-263ef694edb9")
-	)
+
 	(segment
 		(start 70.2 40.0571)
 		(end 70.4447 40.3018)
@@ -72106,14 +72078,7 @@
 		(net "/A4")
 		(uuid "dc8fc18b-5ab7-47d7-b73c-4201af7f4da1")
 	)
-	(segment
-		(start 69.4351 34.6047)
-		(end 70.5156 34.6047)
-		(width 0.12)
-		(layer "In5.Cu")
-		(net "/A4")
-		(uuid "e128082b-32bb-4d90-867b-007e213a623c")
-	)
+
 	(segment
 		(start 70.4447 40.3018)
 		(end 70.7534 40.3018)
