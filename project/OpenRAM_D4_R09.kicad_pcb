@@ -62783,7 +62783,7 @@
 	)
 	(segment
 		(start 72.2682 45.8211)
-		(end 72.2682 53.424)
+		(end 72.2682 51.15)
 		(width 0.12)
 		(layer "In5.Cu")
 		(net "/ODT0")
