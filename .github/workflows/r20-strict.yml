@@ -1,54 +1,117 @@
-name: R20 strict native audit
+name: R20 strict native qualification
 on:
   push:
     branches: [r20-dfm-audit]
-    paths: ['.github/workflows/r20-strict.yml']
+    paths: ['.github/workflows/r20-strict.yml','engineering/R20_patch.b64']
   workflow_dispatch:
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  strict:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Enable default-ignored checks in isolated copy
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-verification
+          path: r19-origin
+          run-id: 49119809443
+          github-token: ${{ github.token }}
+      - name: Materialize exact R20 geometry and rules
         run: |
-          mkdir -p strict reports
-          cp -a project/. strict/
+          mkdir -p reports native-work
           python - <<'PY'
-          import pathlib,json
-          p=next(pathlib.Path('strict').glob('*.kicad_pro'))
+          import pathlib,json,hashlib,re,zlib,base64
+          patch=json.loads(zlib.decompress(base64.b64decode(pathlib.Path('engineering/R20_patch.b64').read_text())))
+          p=pathlib.Path('r19-origin/native-work/OpenRAM_D4_R09.kicad_pcb')
+          data=p.read_bytes()
+          assert hashlib.sha256(data).hexdigest()==patch['source_sha256']
+          s=data.decode()
+          def blocks(text,tag,indent=1):
+              tab="\t"*indent
+              for m in re.finditer(r"^"+tab+r"\("+tag+r"(?=\s)",text,re.M):
+                  end=text.find("\n",m.start())
+                  first=text[m.start():end]
+                  if first.count("(")==first.count(")"):yield first
+                  else:
+                      z=re.search(r"^"+tab+r"\)\s*$",text[end:],re.M)
+                      assert z,tag
+                      yield text[m.start():end+z.end()].rstrip()
+          ids={}
+          for tag in ('segment','via'):
+              for b in blocks(s,tag):
+                  u=re.search(r'\(uuid "([^"]+)"\)',b)[1]
+                  assert u not in ids
+                  ids[u]=b
+          for u in patch['remove']:
+              assert u in ids
+              s=s.replace(ids[u],'',1)
+          for b in list(blocks(s,'filled_polygon',2)):s=s.replace(b,'',1)
+          f=next(b for b in blocks(s,'footprint') if '(property "Reference" "J1"' in b)
+          f2=f.replace('\n\t\t(pad "1"','\n\t\t'+'\n\t\t'.join(patch['courtyard'])+'\n\t\t(pad "1"',1)
+          assert f2!=f
+          s=s.replace(f,f2,1)
+          s=s.rstrip()[:-1]+'\n'+'\n'.join(patch['add'])+'\n)\n'
+          assert hashlib.sha256(s.encode()).hexdigest()==patch['candidate_sha256']
+          pathlib.Path('project/OpenRAM_D4_R09.kicad_pcb').write_bytes(s.encode())
+          p=pathlib.Path('project/OpenRAM.pretty/Edge.kicad_mod')
+          e=p.read_text()
+          if '(layer "F.CrtYd")' not in e:
+              e=e.replace('(pad "1"','\n'.join(re.sub(r' \(uuid "[^"]+"\)','',r) for r in patch['courtyard'])+'\n(pad "1"',1)
+          p.write_text(e)
+          p=pathlib.Path('project/OpenRAM_D4_R09.kicad_pro')
           j=json.loads(p.read_text())
           for key in ['missing_courtyard','track_not_centered_on_via','tuning_profile_track_geometries','footprint_filters_mismatch','footprint_type_mismatch']:
               j['board']['design_settings'].setdefault('rule_severities',{})[key]='warning'
           for key in ['single_global_label','four_way_junction','simulation_model_issue','footprint_filter']:
               j.setdefault('erc',{}).setdefault('rule_severities',{})[key]='warning'
-          p.write_text(json.dumps(j,indent=2))
+          p.write_text(json.dumps(j,indent=2)+'\n')
           PY
-      - name: Native diagnostic
+          python tools/mechanical_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/mechanical.json
+          python tools/pinmap_audit.py project/OpenRAM_D4_R09.kicad_pcb > reports/pinmap.json
+          python tools/test_gates.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add project/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Materialize R20 geometry and strict native rules (HOLD)'
+            git push origin HEAD:r20-dfm-audit
+          fi
+      - name: Native KiCad strict checks
+        shell: bash
         run: |
           set -euo pipefail
+          cp -a project/. native-work/
           image='kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84'
           docker pull "$image"
           opts=(--rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp/kicad-config -v "$PWD:/work" -w /work)
           cli() { docker run "${opts[@]}" --entrypoint kicad-cli "$image" "$@"; }
+          cli version > reports/version.log
+          sha256sum project/*.kicad_pcb project/*.kicad_sch project/*.kicad_pro > reports/source-hashes.txt
           set +e
-          cli sch erc --format json --severity-all --exit-code-violations --output reports/strict-erc.json strict/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1
-          echo $? > reports/erc.exit
-          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --exit-code-violations --output reports/strict-drc.json strict/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1
-          echo $? > reports/drc.exit
+          cli sch erc --format json --severity-all --exit-code-violations --output reports/erc.json native-work/OpenRAM_D4_R09.kicad_sch > reports/erc.log 2>&1; echo $? > reports/erc.exit
+          cli pcb drc --format json --severity-all --all-track-errors --schematic-parity --refill-zones --save-board --exit-code-violations --output reports/drc.json native-work/OpenRAM_D4_R09.kicad_pcb > reports/drc.log 2>&1; echo $? > reports/drc.exit
+          cli sch export netlist --output reports/native.net native-work/OpenRAM_D4_R09.kicad_sch > reports/netlist.log 2>&1; echo $? > reports/netlist.exit
           set -e
-          cat reports/erc.log reports/drc.log
+          cat reports/erc.log reports/drc.log reports/netlist.log
+          sha256sum native-work/*.kicad_pcb > reports/filled-board-hash.txt
+          python tools/native_gate.py project reports
           python - <<'PY'
-          import json,collections
-          e=json.load(open('reports/strict-erc.json'));d=json.load(open('reports/strict-drc.json'))
-          report={'erc':dict(collections.Counter(v['type'] for s in e['sheets'] for v in s['violations'])),'drc':dict(collections.Counter(v['type'] for v in d['violations'])),'opens':len(d['unconnected_items']),'parity':len(d['schematic_parity']),'ignored':{'erc':e['ignored_checks'],'drc':d['ignored_checks']}}
-          print(json.dumps(report,indent=2));open('reports/strict-summary.json','w').write(json.dumps(report,indent=2))
-          if report['erc'] or report['drc'] or report['opens'] or report['parity'] or report['ignored']['erc'] or report['ignored']['drc']:raise SystemExit(1)
+          import json
+          g=json.load(open('reports/gate.json'))
+          assert not any(g['ignored_checks'].values()),g
+          print('All nine previously ignored checks active')
           PY
+      - name: Manufacturing release gate
+        if: always()
+        run: python tools/release_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: R20-strict-diagnostic
-          path: reports/
+          name: R20-native-qualification
+          path: |
+            reports/
+            native-work/*.kicad_pcb
+          if-no-files-found: error
