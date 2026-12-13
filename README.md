@@ -1,9 +1,11 @@
-# OpenRAM D4 — R28 power copper engineering candidate
+# OpenRAM D4 — R29 standards-audited engineering candidate
 
-**Native ERC/DRC/connectivity/parity PASS; manufacturing HOLD.**
+**Native electrical CAD PASS; manufacturing HOLD. Not qualified for insertion or purchase.**
 
-PCB: `project/OpenRAM_D4_R09.kicad_pcb` (historical filename retained); SHA256 `040970e13b1e7574977956ca693d0167ef81a2e70fe3753dfb0a51777a60e9d4`. [Native KiCad 10.0.8 verification](https://github.com/RV-crtl/OpenRAM/actions/runs/49147036451) passed with zero ERC, DRC, opens, parity and ignored checks; manufacturing release gate failed as intended.
+Current PCB: `project/OpenRAM_D4_R09.kicad_pcb` (historical filename retained); SHA256 `3b3552f0ea9a92860d050a7f325bc5e2cfa6b037c5d32ddff5073b26612d459b`. [Native KiCad 10.0.8 CAD verification](https://github.com/RV-crtl/OpenRAM/actions/runs/49149585436): zero ERC, DRC, unconnected, schematic parity and ignored checks. Manufacturing release failed as intended.
 
-R28: widened 441 selected external supply/ground traces, no signal centerline, via, footprint or outline changes. [Quantified copper evidence](docs/R28_PDN_COPPER.json). 624/624 conditional pin-name matches to manufacturer 16Gb x8 IBIS component; exact datasheet required, no device approval. [IBIS audit](docs/R28_16GB_IBIS_PIN_AUDIT.json). [External evidence request](docs/R28_INPUTS.md).
+R29: re-referenced 22 VTT/VREFCA capacitors to VDD and repaired 18 GND connections; removed three dangling ground traces; centered all 288 contact setbacks at 0.25 mm. [Source-based audit](docs/R29_STANDARDS.md), [decoupling copper reconstruction](docs/R29_DECOUPLING.json), [route-length screen](docs/R29_ROUTE_LENGTH_SCREEN.json). Major high-speed mismatch remains; no speed or compliance claim. Supplied proprietary source documents not redistributed.
 
-Target 8 GB DDR4-3200 x64 single-rank non-ECC MO-309 UDIMM; separate 16 GB candidate requires exact DRAM qualification and SPD. [R27 platform and cost model](docs/R27_PRODUCT_PLATFORM.md), [R27 optimization](docs/R27_OPTIMISATION.json). No qualified BOM, manufacturer stackup, production SPD, SI/PI, fit certification or independent signoff. Do not fabricate, purchase components or insert into a host. R27 and main preserved.
+Engineering-only SPD generator: `python tools/spd_candidate.py --capacity 8` or `--capacity 16`, outputs JSON with candidate bytes and no programming permission. `python tools/test_spd_candidate.py` and `python tools/standards_preflight.py project/OpenRAM_D4_R09.kicad_pcb` check limited corrected properties, not production qualification. [Latest regression run](https://github.com/RV-crtl/OpenRAM/actions/runs/49149912175) was not yet complete at time of documentation.
+
+Nominal 288-contact 1Rx8 DDR4 UDIMM, 8GB target, separate 16GB candidate. Original cost model and prior copper work retained. Need coordinated CA/CK and byte lane routing, vendor stack-up and DFM, BGA assembly, PI/SI, approved sourcing and actual SPD/host validation. No production artifacts released. R28 and earlier branches retained.
