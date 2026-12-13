@@ -1,13 +1,11 @@
 # OpenRAM D4
 
-**Engineering development — HOLD / NOT FOR FABRICATION.**
+**R11 engineering candidate — HOLD / NOT FOR FABRICATION.**
 
-Open hardware DDR4 288-contact UDIMM. Base design: single-rank x64 non-ECC, eight x8 FBGA78 DRAMs, 8 GiB target, candidate DDR4-3200. A 16 GiB population variant is conditional on independent device/board/SPD qualification. No claimed validated speed.
+DDR4 full-size 288-contact UDIMM, single rank x64, 8 GiB base target with conditional 16 GiB density variant. No validated data rate.
 
-## R10 status
+[Read R11 measured mechanical and routing audit](docs/R11_audit.md). The R11 change set is committed in engineering/R11_patch.json, with hash-locked application in tools/apply_r11.py and nominal geometry check in tools/mechanical_audit.py.
 
-Last native evidence: R08, 94 unconnected items, 2 DRC warnings, zero ERC and schematic parity findings. R09 and R10 are unverified native candidates. R10 locally reroutes two DRAM supply accesses and eliminates duplicate, covered-zero-length and collinear track objects. Fabrication remains blocked by open connectivity, native DRC, stack-up/impedance, SI/PI, mechanical review, BOM supply and SPD qualification. Do not order or program hardware.
+**Repository source status:** full CAD pair is absent; the patch requires the R10 board. Native workflow cannot pass until the complete source is present. Last native evidence remains R08 (94 open connections); R11 native result unavailable. Never treat patch, geometry or CI infrastructure checks as fabrication approval.
 
-The source files are delivered in the OpenRAM_D4_R10 engineering archive; the GitHub connector accepts text files but cannot transfer the local CAD archive directly. Import the package using its publish_to_github.ps1 script. This repository is public. The import intentionally excludes native logs containing local user paths.
-
-Native GitHub Actions runs when the project is imported. A clean ERC/DRC result does not certify memory timing, assembly or operation.
+Full local R11 engineering package contains the KiCad project, BOM and detailed test evidence. No release Gerbers until connectivity, manufacturer stack-up, signal/power integrity, SPD, sourcing, assembly and full mechanical requirements are qualified.
